@@ -167,7 +167,7 @@ public:
 
 NAMESPACE_BEGIN(Vars)
 	NAMESPACE_BEGIN(Menu)
-		CVar(CheatTitle, "Cheat title", std::string("IsraelPASTA"), VISUAL | DROPDOWN_AUTOUPDATE);
+		CVar(CheatTitle, "Cheat title", std::string("ISRAEL COPY CTRL+C"), VISUAL | DROPDOWN_AUTOUPDATE);
 		CVar(CheatTag, "Cheat tag", std::string("[IsraelPASTA]"), VISUAL);
 		CVar(PrimaryKey, "Primary key", VK_INSERT, NOBIND);
 		CVar(SecondaryKey, "Secondary key", VK_F3, NOBIND);

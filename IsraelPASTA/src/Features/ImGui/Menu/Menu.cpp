@@ -64,10 +64,31 @@ void CMenu::DrawMenu()
 			pDrawList->AddRectFilled(vDrawPos + ImVec2(0, flOffset - flInset), vDrawPos + ImVec2(flSize - flInset, flOffset), F::Render.Background2);
 			pDrawList->AddRectFilled(vDrawPos + ImVec2(0, flOffset), vDrawPos + ImVec2(flSize - flInset, vWindowSize.y), F::Render.Background0, H::Draw.Scale(3), ImDrawFlags_RoundCornersBottomLeft);
 
-			SetCursorPos({ H::Draw.Scale(12), H::Draw.Scale(11) });
+			// flag-striped title band, so the header doesn't read like every other menu
+			const float flBand = H::Draw.Scale(3);
+			const ImColor tBlue(36, 84, 185, 255);
+			pDrawList->AddRectFilled(vDrawPos, vDrawPos + ImVec2(flSize - flInset, flBand), tBlue, 0.f, ImDrawFlags_RoundCornersTopLeft);
+			pDrawList->AddRectFilled(vDrawPos + ImVec2(0, flBand), vDrawPos + ImVec2(flSize - flInset, flBand * 2), ImColor(245, 245, 245, 255));
+
+			const std::string& sTitle = Vars::Menu::CheatTitle.Value;
+			const size_t uSplit = sTitle.rfind(' ');
+			const std::string sTop = uSplit == std::string::npos ? sTitle : sTitle.substr(0, uSplit);
+			const std::string sBottom = uSplit == std::string::npos ? std::string() : sTitle.substr(uSplit + 1);
+
+			SetCursorPos({ H::Draw.Scale(12), H::Draw.Scale(7) });
 			PushStyleColor(ImGuiCol_Text, F::Render.Accent.Value);
-			FText(TruncateText(Vars::Menu::CheatTitle.Value, flSize - H::Draw.Scale(28), F::Render.FontBold).c_str(), {}, 0, F::Render.FontBold);
+			FText(TruncateText(sTop, flSize - H::Draw.Scale(28), F::Render.FontBold).c_str(), {}, 0, F::Render.FontBold);
 			PopStyleColor();
+
+			if (!sBottom.empty())
+			{
+				SetCursorPos({ H::Draw.Scale(12), H::Draw.Scale(20) });
+				PushFont(F::Render.FontMono);
+				PushStyleColor(ImGuiCol_Text, tBlue.Value);
+				TextUnformatted(TruncateText(sBottom, flSize - H::Draw.Scale(28), F::Render.FontMono).c_str());
+				PopStyleColor();
+				PopFont();
+			}
 		}
 		else
 			pDrawList->AddRectFilled(vDrawPos, vDrawPos + ImVec2(flSize - flInset, vWindowSize.y), F::Render.Background0, H::Draw.Scale(3), ImDrawFlags_RoundCornersLeft);
