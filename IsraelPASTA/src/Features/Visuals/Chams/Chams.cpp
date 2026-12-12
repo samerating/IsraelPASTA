@@ -298,6 +298,25 @@ void CChams::RenderHandler(const DrawModelState_t& pState, const ModelRenderInfo
 
 bool CChams::RenderViewmodel(void* rcx, int flags, int* iReturn)
 {
+	if (Vars::Visuals::Comfort::WeaponOutline.Value && !reinterpret_cast<CBaseAnimating*>(rcx)->IsValid())
+	{
+		auto pOutline = F::Materials.GetMaterial(FNV1A::Hash32Const("Wireframe"));
+		if (pOutline && pOutline->m_pMaterial)
+		{
+			F::Materials.SetColor(pOutline, Vars::Visuals::Comfort::OutlineColor.Value);
+			Begin();
+			I::ModelRender->ForcedMaterialOverride(pOutline->m_pMaterial);
+
+			static auto CBaseAnimating_InternalDrawModel = U::Hooks.m_mHooks["CBaseAnimating_InternalDrawModel"];
+			const int iResult = CBaseAnimating_InternalDrawModel->Call<int>(rcx, flags);
+			if (iReturn)
+				*iReturn = iResult;
+
+			End();
+			return true;
+		}
+	}
+
 	if (!F::Groups.GroupsActive())
 		return false;
 
