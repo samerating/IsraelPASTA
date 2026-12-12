@@ -76,8 +76,6 @@ void CMenu::DrawMenu()
 		float flInset = H::Draw.Scale();
 		float flOffset = 0.f;
 
-		DrawRotatingIsrael(pDrawList, vDrawPos + ImVec2(flSize * 0.5f, vWindowSize.y - H::Draw.Scale(40)), H::Draw.Scale(18), GetTime() * 0.6f);
-
 		Bind_t tBind;
 		if (!F::Binds.GetBind(CurrentBind, &tBind))
 			CurrentBind = DEFAULT_BIND;
@@ -139,6 +137,8 @@ void CMenu::DrawMenu()
 		pDrawList->PushClipRect({ 0, 0 }, { GetIO().DisplaySize.x, GetIO().DisplaySize.y }, false);
 		RenderTwoToneBackground(flSize, {}, F::Render.Background1, F::Render.Background2, 0.f, false);
 		pDrawList->PopClipRect();
+
+		DrawRotatingIsrael(pDrawList, vDrawPos + ImVec2(flSize * 0.5f, vWindowSize.y - H::Draw.Scale(28)), H::Draw.Scale(26), GetTime() * 0.6f);
 
 		static int iTab = 0, iAimbotTab = 0, iVisualsTab = 0, iLogsTab = 0, iSettingsTab = 0;
 		PushFont(F::Render.FontBold);

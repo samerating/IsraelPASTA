@@ -43,7 +43,28 @@ namespace
 		if (std::filesystem::exists(tLocal))
 			return tLocal;
 
+		static const std::filesystem::path s_apFallbacks[] = {
+			"C:/Program Files (x86)/Steam/steamapps/common/Team Fortress 2/IsraelPASTA/music",
+			"C:/Program Files/Steam/steamapps/common/Team Fortress 2/IsraelPASTA/music"
+		};
+		for (const auto& tPath : s_apFallbacks)
+		{
+			if (std::filesystem::exists(tPath))
+				return tPath;
+		}
+
 		return {};
+	}
+
+	bool OpenTrack(const std::string& sPath)
+	{
+		if (mciSendStringA(std::format("open \"{}\" alias {}", sPath, s_szAlias).c_str(), nullptr, 0, nullptr) == 0)
+			return true;
+
+		std::string sExt = std::filesystem::path(sPath).extension().string();
+		std::transform(sExt.begin(), sExt.end(), sExt.begin(), ::tolower);
+		const char* szType = sExt == ".wav" ? "waveaudio" : "mpegaudio";
+		return mciSendStringA(std::format("open \"{}\" type {} alias {}", sPath, szType, s_szAlias).c_str(), nullptr, 0, nullptr) == 0;
 	}
 
 	void Send(const char* sFormat, ...)
@@ -108,7 +129,7 @@ void CMusic::Play()
 		return;
 
 	const std::string& sPath = m_vTracks[m_iCurrent].m_sPath;
-	if (mciSendStringA(std::format("open \"{}\" type mpegaudio alias {}", sPath, s_szAlias).c_str(), nullptr, 0, nullptr) == 0)
+	if (OpenTrack(sPath))
 	{
 		Send("play {}", s_szAlias);
 		m_bPlaying = true;
@@ -131,7 +152,7 @@ void CMusic::Next()
 
 	m_iCurrent = (m_iCurrent + 1) % m_vTracks.size();
 	const std::string& sPath = m_vTracks[m_iCurrent].m_sPath;
-	if (mciSendStringA(std::format("open \"{}\" type mpegaudio alias {}", sPath, s_szAlias).c_str(), nullptr, 0, nullptr) == 0)
+	if (OpenTrack(sPath))
 	{
 		Send("play {}", s_szAlias);
 		m_bPlaying = true;
