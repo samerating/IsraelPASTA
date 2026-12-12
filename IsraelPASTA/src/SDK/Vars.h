@@ -703,6 +703,16 @@ NAMESPACE_BEGIN(Vars)
 			CVar(MaxVelocity, "Max velocity", 0.f, NOSAVE | DEBUGVAR | SLIDER_MIN | SLIDER_PRECISION, 0.f, 4000.f, 50.f);
 			CVar(MaxAngularVelocity, "Max angular velocity", 0.f, NOSAVE | DEBUGVAR | SLIDER_MIN | SLIDER_PRECISION, 0.f, 7200.f, 50.f);
 		NAMESPACE_END(ProjectileTrajectory)
+
+		NAMESPACE_BEGIN(Comfort)
+			CVar(MotionBlur, "Motion blur on turn", false, VISUAL);
+			CVar(MotionBlurStrength, "Motion blur strength", 0.5f, VISUAL | SLIDER_CLAMP | SLIDER_PRECISION, 0.f, 2.f, 0.1f);
+			CVar(WeaponOutline, "Weapon outline", false, VISUAL);
+			CVar(OutlineColor, "Outline color", Color_t(50, 150, 255, 255), VISUAL);
+			CVarEnum(GraphicsPreset, "Graphics preset", 0, NONE, nullptr,
+				VA_LIST("Off", "Potato", "Comfort", "High"),
+				Off, Potato, Comfort, High);
+		NAMESPACE_END(Comfort)
 	NAMESPACE_END(Visuals)
 
 	NAMESPACE_BEGIN(Misc)

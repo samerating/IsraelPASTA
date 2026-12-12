@@ -987,8 +987,49 @@ public:
 };
 #endif
 
+void CVisuals::Graphics()
+{
+	const auto Set = [](const char* szName, int iValue)
+	{
+		if (auto pVar = H::ConVars.FindVar(szName))
+			pVar->SetValue(iValue);
+	};
+
+	switch (Vars::Visuals::Comfort::GraphicsPreset.Value)
+	{
+	case Vars::Visuals::Comfort::GraphicsPresetEnum::Potato:
+		Set("mat_picmip", 2);
+		Set("r_rootlod", 2);
+		Set("cl_detaildist", 0);
+		Set("cl_detailfade", 0);
+		Set("mat_reduceparticles", 1);
+		Set("r_drawtracers_firstperson", 0);
+		break;
+	case Vars::Visuals::Comfort::GraphicsPresetEnum::Comfort:
+		Set("mat_picmip", 0);
+		Set("r_rootlod", 0);
+		Set("cl_detaildist", 400);
+		Set("cl_detailfade", 400);
+		Set("mat_reduceparticles", 0);
+		Set("r_drawtracers_firstperson", 1);
+		break;
+	case Vars::Visuals::Comfort::GraphicsPresetEnum::High:
+		Set("mat_picmip", -1);
+		Set("r_rootlod", -1);
+		Set("cl_detaildist", 1200);
+		Set("cl_detailfade", 400);
+		Set("mat_reduceparticles", 0);
+		Set("r_drawtracers_firstperson", 1);
+		break;
+	default:
+		break;
+	}
+}
+
 void CVisuals::CreateMove(CTFPlayer* pLocal, CTFWeaponBase* pWeapon)
 {
+	Graphics();
+
 	if (Vars::Visuals::Simulation::ShotPath.Value && G::Attacking == 1 && !F::Aimbot.m_bRan)
 	{
 		switch (pWeapon->GetWeaponID())

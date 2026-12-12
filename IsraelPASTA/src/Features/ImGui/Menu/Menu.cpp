@@ -1164,6 +1164,18 @@ void CMenu::MenuVisuals(int iTab)
 					FSlider(Vars::Visuals::Thirdperson::Right);
 					FSlider(Vars::Visuals::Thirdperson::Up);
 				} EndSection();
+				if (Section("Comfort", 8))
+				{
+					FToggle("Motion blur on turn", &Vars::Visuals::Comfort::MotionBlur.Value);
+					PushTransparent(!Vars::Visuals::Comfort::MotionBlur.Value);
+					{
+						FSlider(Vars::Visuals::Comfort::MotionBlurStrength, FSliderEnum::Left);
+					}
+					PopTransparent();
+					FToggle("Weapon outline", &Vars::Visuals::Comfort::WeaponOutline.Value);
+					FColorPicker(Vars::Visuals::Comfort::OutlineColor);
+					FDropdown(Vars::Visuals::Comfort::GraphicsPreset);
+				} EndSection();
 				if (Vars::Debug::Options.Value)
 				{
 					if (Section("##Debug"))

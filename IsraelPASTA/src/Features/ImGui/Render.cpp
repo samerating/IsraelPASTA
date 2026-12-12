@@ -32,6 +32,23 @@ void CRender::Render(IDirect3DDevice9* pDevice)
 	ImGui_ImplWin32_NewFrame();
 	ImGui::NewFrame();
 
+	{
+		static Vec3 vLastAngles = {};
+		const Vec3 vAngles = I::EngineClient->GetViewAngles();
+		const float flDelta = fabsf(Math::NormalizeAngle(vAngles.y - vLastAngles.y)) + fabsf(Math::NormalizeAngle(vAngles.x - vLastAngles.x));
+		vLastAngles = vAngles;
+
+		if (Vars::Visuals::Comfort::MotionBlur.Value && flDelta > 0.f)
+		{
+			float flAlpha = flDelta * Vars::Visuals::Comfort::MotionBlurStrength.Value / 90.f;
+			if (flAlpha > 0.5f) flAlpha = 0.5f;
+
+			const Color_t& tColor = Vars::Visuals::Comfort::OutlineColor.Value;
+			ImGui::GetBackgroundDrawList()->AddRectFilled({ 0.f, 0.f }, ImGui::GetIO().DisplaySize,
+				ImColor(tColor.r / 255.f, tColor.g / 255.f, tColor.b / 255.f, flAlpha));
+		}
+	}
+
 	F::Menu.Render();
 
 	ImGui::EndFrame();
