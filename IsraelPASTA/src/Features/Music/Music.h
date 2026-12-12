@@ -15,9 +15,9 @@ class CMusic
 public:
 	void Initialize();
 	void Shutdown();
+	void Play();
 	void Update();
 	void Next();
-	void Prev();
 
 	bool m_bEnabled = true;
 	bool m_bPlaying = false;

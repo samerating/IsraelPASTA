@@ -100,17 +100,21 @@ void CMusic::Initialize()
 	});
 
 	m_iCurrent = 0;
-	if (!m_vTracks.empty())
+}
+
+void CMusic::Play()
+{
+	if (m_bPlaying || m_vTracks.empty())
+		return;
+
+	const std::string& sPath = m_vTracks[m_iCurrent].m_sPath;
+	if (mciSendStringA(std::format("open \"{}\" type mpegaudio alias {}", sPath, s_szAlias).c_str(), nullptr, 0, nullptr) == 0)
 	{
-		const std::string& sPath = m_vTracks[0].m_sPath;
-		if (mciSendStringA(std::format("open \"{}\" type mpegaudio alias {}", sPath, s_szAlias).c_str(), nullptr, 0, nullptr) == 0)
-		{
-			Send("play {}", s_szAlias);
-			m_bPlaying = true;
-		}
-		else
-			m_sLastError = "could not open first track";
+		Send("play {}", s_szAlias);
+		m_bPlaying = true;
 	}
+	else
+		m_sLastError = "could not open track";
 }
 
 void CMusic::Next()
@@ -126,27 +130,6 @@ void CMusic::Next()
 	}
 
 	m_iCurrent = (m_iCurrent + 1) % m_vTracks.size();
-	const std::string& sPath = m_vTracks[m_iCurrent].m_sPath;
-	if (mciSendStringA(std::format("open \"{}\" type mpegaudio alias {}", sPath, s_szAlias).c_str(), nullptr, 0, nullptr) == 0)
-	{
-		Send("play {}", s_szAlias);
-		m_bPlaying = true;
-	}
-}
-
-void CMusic::Prev()
-{
-	if (m_vTracks.empty())
-		return;
-
-	if (m_bPlaying)
-	{
-		Send("stop {}", s_szAlias);
-		Send("close {}", s_szAlias);
-		m_bPlaying = false;
-	}
-
-	m_iCurrent = (m_iCurrent + m_vTracks.size() - 1) % m_vTracks.size();
 	const std::string& sPath = m_vTracks[m_iCurrent].m_sPath;
 	if (mciSendStringA(std::format("open \"{}\" type mpegaudio alias {}", sPath, s_szAlias).c_str(), nullptr, 0, nullptr) == 0)
 	{

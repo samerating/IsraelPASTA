@@ -15,7 +15,6 @@
 #include "../../Output/Output.h"
 #include "../../World/World.h"
 #include "../../Simulation/ProjectileSimulation/ProjectileSimulation.h"
-#include "../../Music/Music.h"
 
 static void DrawRotatingIsrael(ImDrawList* pDrawList, const ImVec2& vCenter, float flSize, float flRot)
 {
@@ -1226,18 +1225,6 @@ void CMenu::MenuVisuals(int iTab)
 					FToggle("Weapon outline", &Vars::Visuals::Comfort::WeaponOutline.Value);
 					FColorPicker(Vars::Visuals::Comfort::OutlineColor);
 					FDropdown(Vars::Visuals::Comfort::GraphicsPreset);
-					FToggle("Music", &F::Music.m_bEnabled, FToggleEnum::Left);
-					if (FButton("Prev", FButtonEnum::Right, { 0, H::Draw.Scale(24) }))
-						F::Music.Prev();
-					if (FButton("Next", FButtonEnum::Right, { 0, H::Draw.Scale(24) }))
-						F::Music.Next();
-					if (!F::Music.m_vTracks.empty())
-					{
-						FText(TruncateText(F::Music.m_vTracks[F::Music.m_iCurrent].m_sName, GetWindowWidth() - GetStyle().WindowPadding.x * 2).c_str());
-						FText(std::format("{}/{}", F::Music.m_iCurrent + 1, F::Music.m_vTracks.size()).c_str());
-					}
-					else
-						FText(F::Music.m_sLastError.empty() ? "No tracks in music folder" : F::Music.m_sLastError.c_str());
 				} EndSection();
 				if (Vars::Debug::Options.Value)
 				{

@@ -129,6 +129,8 @@ void CCore::Loop()
 		if (bShouldUnload)
 			break;
 
+		if (F::Menu.m_bIsOpen)
+			F::Music.Play();
 		F::Music.Update();
 		Sleep(15);
 	}
