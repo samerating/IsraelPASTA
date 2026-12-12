@@ -989,41 +989,50 @@ public:
 
 void CVisuals::Graphics()
 {
+	static const char* szNames[] = {
+		"cl_detaildist", "cl_detailfade", "mat_reduceparticles",
+		"r_drawtracers_firstperson", "r_drawflecks", "r_eyeglintlodpixels"
+	};
+	static int iOriginal[6] = {};
+	static bool bStored = false;
+	static int iLastPreset = -1;
+
+	const int iPreset = Vars::Visuals::Comfort::GraphicsPreset.Value;
+	if (iPreset == iLastPreset)
+		return;
+	iLastPreset = iPreset;
+
 	const auto Set = [](const char* szName, int iValue)
 	{
 		if (auto pVar = H::ConVars.FindVar(szName))
 			pVar->SetValue(iValue);
 	};
 
-	switch (Vars::Visuals::Comfort::GraphicsPreset.Value)
+	if (!bStored)
 	{
-	case Vars::Visuals::Comfort::GraphicsPresetEnum::Potato:
-		Set("mat_picmip", 2);
-		Set("r_rootlod", 2);
-		Set("cl_detaildist", 0);
-		Set("cl_detailfade", 0);
-		Set("mat_reduceparticles", 1);
-		Set("r_drawtracers_firstperson", 0);
-		break;
-	case Vars::Visuals::Comfort::GraphicsPresetEnum::Comfort:
-		Set("mat_picmip", 0);
-		Set("r_rootlod", 0);
-		Set("cl_detaildist", 400);
-		Set("cl_detailfade", 400);
-		Set("mat_reduceparticles", 0);
-		Set("r_drawtracers_firstperson", 1);
-		break;
-	case Vars::Visuals::Comfort::GraphicsPresetEnum::High:
-		Set("mat_picmip", -1);
-		Set("r_rootlod", -1);
-		Set("cl_detaildist", 1200);
-		Set("cl_detailfade", 400);
-		Set("mat_reduceparticles", 0);
-		Set("r_drawtracers_firstperson", 1);
-		break;
-	default:
-		break;
+		for (int i = 0; i < 6; i++)
+		{
+			if (auto pVar = H::ConVars.FindVar(szNames[i]))
+				iOriginal[i] = pVar->GetInt();
+		}
+		bStored = true;
 	}
+
+	if (iPreset == Vars::Visuals::Comfort::GraphicsPresetEnum::Off)
+	{
+		for (int i = 0; i < 6; i++)
+			Set(szNames[i], iOriginal[i]);
+		return;
+	}
+
+	static constexpr int iValues[3][6] = {
+		{ 0,    0,   1, 0, 0, 0  }, // Potato
+		{ 400,  400, 0, 1, 1, 8  }, // Comfort
+		{ 1200, 400, 0, 1, 1, 32 }  // High
+	};
+
+	for (int i = 0; i < 6; i++)
+		Set(szNames[i], iValues[iPreset - 1][i]);
 }
 
 void CVisuals::CreateMove(CTFPlayer* pLocal, CTFWeaponBase* pWeapon)
