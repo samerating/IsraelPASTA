@@ -1,5 +1,7 @@
 #include "Menu.h"
 
+#include <cmath>
+
 #include "Components.h"
 #include "../Notifications/Notifications.h"
 #include "../../Configs/Configs.h"
@@ -4152,6 +4154,47 @@ void CMenu::Render()
 
 	if (!(GetIO().DisplaySize.x > 160.f && GetIO().DisplaySize.y > 28.f))
 		return;
+
+	// one full spin of the star while the cheat is loading
+	{
+		static float s_flStart = -1.f;
+		const float flNow = GetTime();
+		if (s_flStart < 0.f)
+			s_flStart = flNow;
+
+		const float flProgress = (flNow - s_flStart) / 1.5f;
+		if (flProgress < 1.f)
+		{
+			const float flEase = flProgress * flProgress * (3.f - 2.f * flProgress);
+			const float flAlpha = flProgress > 0.75f ? 1.f - (flProgress - 0.75f) / 0.25f : 1.f;
+			const ImVec2 vCenter = GetIO().DisplaySize * 0.5f;
+			const float flRadius = H::Draw.Scale(54);
+			const float flAngle = flEase * 360.f;
+			const ImU32 uColor = ImColor(36, 84, 185, int(255.f * flAlpha));
+			const float flThickness = H::Draw.Scale(3);
+			ImDrawList* pSplash = GetForegroundDrawList();
+
+			for (int i = 0; i < 2; i++)
+			{
+				ImVec2 vPoints[3];
+				for (int j = 0; j < 3; j++)
+				{
+					const float flRad = (flAngle + i * 60.f + j * 120.f) * (3.14159265f / 180.f);
+					vPoints[j] = vCenter + ImVec2(cosf(flRad) * flRadius, sinf(flRad) * flRadius);
+				}
+				pSplash->AddLine(vPoints[0], vPoints[1], uColor, flThickness);
+				pSplash->AddLine(vPoints[1], vPoints[2], uColor, flThickness);
+				pSplash->AddLine(vPoints[2], vPoints[0], uColor, flThickness);
+			}
+
+			if (F::Render.FontBold)
+			{
+				const float flFontSize = H::Draw.Scale(20);
+				const float flTextWidth = F::Render.FontBold->CalcTextSizeA(flFontSize, 10000.f, 0.f, "ISRAEL COPY").x;
+				pSplash->AddText(F::Render.FontBold, flFontSize, { vCenter.x - flTextWidth * 0.5f, vCenter.y + flRadius + H::Draw.Scale(16) }, uColor, "ISRAEL COPY");
+			}
+		}
+	}
 
 	m_bInKeybind = false;
 	if (m_bIsOpen)
