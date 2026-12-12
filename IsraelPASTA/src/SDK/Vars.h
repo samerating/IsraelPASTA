@@ -479,16 +479,16 @@ NAMESPACE_BEGIN(Vars)
 	NAMESPACE_BEGIN(AntiAim, Antiaim)
 		CVar(Enabled, VA_LIST("Enabled", "Antiaim enabled"), false);
 		CVarEnum(PitchReal, "Real pitch", 0, NONE, nullptr,
-			VA_LIST("None", "Up", "Down", "Zero", "Jitter", "Reverse jitter"),
-			None, Up, Down, Zero, Jitter, ReverseJitter);
+			VA_LIST("None", "Up", "Down", "Zero", "Jitter", "Reverse jitter", "Subtle"),
+			None, Up, Down, Zero, Jitter, ReverseJitter, Subtle);
 		CVarEnum(PitchFake, "Fake pitch", 0, NONE, nullptr,
-			VA_LIST("None", "Up", "Down", "Jitter", "Reverse jitter"),
-			None, Up, Down, Jitter, ReverseJitter);
-		Enum(Yaw, Forward, Left, Right, Backwards, Edge, Jitter, Spin);
+			VA_LIST("None", "Up", "Down", "Jitter", "Reverse jitter", "Subtle"),
+			None, Up, Down, Jitter, ReverseJitter, Subtle);
+		Enum(Yaw, Forward, Left, Right, Backwards, Edge, Jitter, Spin, Subtle);
 		CVarValues(YawReal, "Real yaw", 0, NONE, nullptr,
-			"Forward", "Left", "Right", "Backwards", "Edge", "Jitter", "Spin");
+			"Forward", "Left", "Right", "Backwards", "Edge", "Jitter", "Spin", "Subtle");
 		CVarValues(YawFake, "Fake yaw", 0, NONE, nullptr,
-			"Forward", "Left", "Right", "Backwards", "Edge", "Jitter", "Spin");
+			"Forward", "Left", "Right", "Backwards", "Edge", "Jitter", "Spin", "Subtle");
 		Enum(YawMode, View, Target);
 		CVarValues(RealYawBase, "Real base", 0, NONE, nullptr,
 			"View", "Target");
@@ -501,6 +501,10 @@ NAMESPACE_BEGIN(Vars)
 		CVar(SpinSpeed, "Spin speed", 15.f, SLIDER_PRECISION, -30.f, 30.f);
 		CVar(MinWalk, "Minwalk", true);
 		CVar(HidePitchOnShot, "Hide pitch on shot", false);
+		CVar(NoJitterOnShot, "No jitter on shot", true);
+		CVar(SubtleAngle, "Subtle yaw", 8.f, SLIDER_CLAMP | SLIDER_PRECISION, 1.f, 30.f, 1.f);
+		CVar(SubtlePitch, "Subtle pitch", 4.f, SLIDER_CLAMP | SLIDER_PRECISION, 0.f, 15.f, 1.f);
+		CVar(SubtleTicks, "Subtle ticks", 6, SLIDER_CLAMP, 1, 32);
 
 		CVar(AntiAimLines, "Antiaim lines", false, NOSAVE);
 	NAMESPACE_END(AntiAim)

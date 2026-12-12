@@ -49,6 +49,8 @@ void CAntiAim::FakeShotAngles(CTFPlayer* pLocal, CTFWeaponBase* pWeapon, CUserCm
 {
 	if (!Vars::AntiAim::HidePitchOnShot.Value || G::Attacking != 1 || G::PrimaryWeaponType != EWeaponType::HITSCAN || pLocal->m_MoveType() != MOVETYPE_WALK)
 		return;
+	if (Vars::AntiAim::NoJitterOnShot.Value && G::Attacking == 1)
+		return;
 
 	switch (pWeapon ? pWeapon->GetWeaponID() : 0)
 	{
@@ -100,6 +102,16 @@ static inline int GetJitter(uint32_t uHash)
 	return mJitter[uHash] ? 1 : -1;
 }
 
+static float SubtleSign(bool bFake)
+{
+	int iPeriod = Vars::AntiAim::SubtleTicks.Value;
+	if (iPeriod < 1)
+		iPeriod = 1;
+
+	const bool bFlip = (I::GlobalVars->tickcount / iPeriod) % 2;
+	return (bFlip ? 1.f : -1.f) * (bFake ? -1.f : 1.f);
+}
+
 float CAntiAim::GetYawOffset(CTFPlayer* pEntity, bool bFake)
 {
 	const int iMode = bFake ? Vars::AntiAim::YawFake.Value : Vars::AntiAim::YawReal.Value;
@@ -114,6 +126,7 @@ float CAntiAim::GetYawOffset(CTFPlayer* pEntity, bool bFake)
 	case Vars::AntiAim::YawEnum::Edge: return (bFake ? Vars::AntiAim::FakeYawValue.Value : Vars::AntiAim::RealYawValue.Value) * GetEdge(pEntity, I::EngineClient->GetViewAngles().y);
 	case Vars::AntiAim::YawEnum::Jitter: return (bFake ? Vars::AntiAim::FakeYawValue.Value : Vars::AntiAim::RealYawValue.Value) * iJitter;
 	case Vars::AntiAim::YawEnum::Spin: return fmod(I::GlobalVars->tickcount * Vars::AntiAim::SpinSpeed.Value + 180.f, 360.f) - 180.f;
+	case Vars::AntiAim::YawEnum::Subtle: return SubtleSign(bFake) * Vars::AntiAim::SubtleAngle.Value;
 	}
 	return 0.f;
 }
@@ -167,6 +180,7 @@ float CAntiAim::GetPitch(float flCurPitch)
 	case Vars::AntiAim::PitchRealEnum::Zero: flRealPitch = 0.f; break;
 	case Vars::AntiAim::PitchRealEnum::Jitter: flRealPitch = -89.f * iJitter; break;
 	case Vars::AntiAim::PitchRealEnum::ReverseJitter: flRealPitch = 89.f * iJitter; break;
+	case Vars::AntiAim::PitchRealEnum::Subtle: flRealPitch = SubtleSign(false) * Vars::AntiAim::SubtlePitch.Value; break;
 	}
 
 	switch (Vars::AntiAim::PitchFake.Value)
@@ -175,6 +189,7 @@ float CAntiAim::GetPitch(float flCurPitch)
 	case Vars::AntiAim::PitchFakeEnum::Down: flFakePitch = 89.f; break;
 	case Vars::AntiAim::PitchFakeEnum::Jitter: flFakePitch = -89.f * iJitter; break;
 	case Vars::AntiAim::PitchFakeEnum::ReverseJitter: flFakePitch = 89.f * iJitter; break;
+	case Vars::AntiAim::PitchFakeEnum::Subtle: flFakePitch = SubtleSign(true) * Vars::AntiAim::SubtlePitch.Value; break;
 	}
 
 	if (Vars::AntiAim::PitchReal.Value && Vars::AntiAim::PitchFake.Value)
