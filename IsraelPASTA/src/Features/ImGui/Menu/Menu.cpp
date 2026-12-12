@@ -15,6 +15,46 @@
 #include "../../Output/Output.h"
 #include "../../World/World.h"
 #include "../../Simulation/ProjectileSimulation/ProjectileSimulation.h"
+#include "../../Music/Music.h"
+
+static void DrawRotatingIsrael(ImDrawList* pDrawList, const ImVec2& vCenter, float flSize, float flRot)
+{
+	const float flCos = cosf(flRot), flSin = sinf(flRot);
+	const auto Rotate = [&](ImVec2 vPoint)
+	{
+		vPoint -= vCenter;
+		return ImVec2(vCenter.x + vPoint.x * flCos - vPoint.y * flSin, vCenter.y + vPoint.x * flSin + vPoint.y * flCos);
+	};
+
+	const float flW = flSize, flH = flSize * 0.62f;
+	const ImVec2 tl = Rotate({ vCenter.x - flW, vCenter.y - flH });
+	const ImVec2 tr = Rotate({ vCenter.x + flW, vCenter.y - flH });
+	const ImVec2 br = Rotate({ vCenter.x + flW, vCenter.y + flH });
+	const ImVec2 bl = Rotate({ vCenter.x - flW, vCenter.y + flH });
+
+	const ImU32 tBlue = ImColor(36, 84, 185, 255);
+	const ImU32 tWhite = ImColor(245, 245, 245, 255);
+	const float flStripe = flH * 2.f / 6.f;
+
+	const auto Lerp = [](const ImVec2& a, const ImVec2& b, float t) { return ImVec2(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t); };
+	const ImVec2 l1t = Lerp(tl, bl, 0.f), l1b = Lerp(tl, bl, 1.f / 6.f);
+	const ImVec2 l2t = Lerp(tl, bl, 1.f / 6.f), l2b = Lerp(tl, bl, 2.f / 6.f);
+
+	pDrawList->AddQuadFilled(tl, tr, Lerp(tr, br, 1.f / 6.f), l1b, tBlue);
+	pDrawList->AddQuadFilled(l2t, Lerp(tr, br, 1.f / 6.f), Lerp(tr, br, 2.f / 6.f), l2b, tWhite);
+	pDrawList->AddQuadFilled(Lerp(tl, bl, 5.f / 6.f), Lerp(tr, br, 5.f / 6.f), br, bl, tBlue);
+	pDrawList->AddQuadFilled(l1b, Lerp(tr, br, 1.f / 6.f), Lerp(tr, br, 2.f / 6.f), l2b, tWhite);
+
+	const ImVec2 cTop = Rotate({ vCenter.x, vCenter.y - flH * 0.75f });
+	const ImVec2 cBL = Rotate({ vCenter.x - flW * 0.62f, vCenter.y + flH * 0.6f });
+	const ImVec2 cBR = Rotate({ vCenter.x + flW * 0.62f, vCenter.y + flH * 0.6f });
+	const ImVec2 cBottom = Rotate({ vCenter.x, vCenter.y + flH * 0.75f });
+	const ImVec2 cTL = Rotate({ vCenter.x - flW * 0.62f, vCenter.y - flH * 0.6f });
+	const ImVec2 cTR = Rotate({ vCenter.x + flW * 0.62f, vCenter.y - flH * 0.6f });
+
+	pDrawList->AddTriangleFilled(cTop, cBL, cBR, tBlue);
+	pDrawList->AddTriangleFilled(cBottom, cTL, cTR, tBlue);
+}
 
 void CMenu::DrawMenu()
 {
@@ -36,6 +76,8 @@ void CMenu::DrawMenu()
 		float flSize = H::Draw.Scale(140);
 		float flInset = H::Draw.Scale();
 		float flOffset = 0.f;
+
+		DrawRotatingIsrael(pDrawList, vDrawPos + ImVec2(flSize * 0.5f, vWindowSize.y - H::Draw.Scale(40)), H::Draw.Scale(18), GetTime() * 0.6f);
 
 		Bind_t tBind;
 		if (!F::Binds.GetBind(CurrentBind, &tBind))
@@ -1184,6 +1226,18 @@ void CMenu::MenuVisuals(int iTab)
 					FToggle("Weapon outline", &Vars::Visuals::Comfort::WeaponOutline.Value);
 					FColorPicker(Vars::Visuals::Comfort::OutlineColor);
 					FDropdown(Vars::Visuals::Comfort::GraphicsPreset);
+					FToggle("Music", &F::Music.m_bEnabled, FToggleEnum::Left);
+					if (FButton("Prev", FButtonEnum::Right, { 0, H::Draw.Scale(24) }))
+						F::Music.Prev();
+					if (FButton("Next", FButtonEnum::Right, { 0, H::Draw.Scale(24) }))
+						F::Music.Next();
+					if (!F::Music.m_vTracks.empty())
+					{
+						FText(TruncateText(F::Music.m_vTracks[F::Music.m_iCurrent].m_sName, GetWindowWidth() - GetStyle().WindowPadding.x * 2).c_str());
+						FText(std::format("{}/{}", F::Music.m_iCurrent + 1, F::Music.m_vTracks.size()).c_str());
+					}
+					else
+						FText(F::Music.m_sLastError.empty() ? "No tracks in music folder" : F::Music.m_sLastError.c_str());
 				} EndSection();
 				if (Vars::Debug::Options.Value)
 				{
@@ -1383,6 +1437,7 @@ void CMenu::MenuMisc(int iTab)
 					FToggle(Vars::Misc::Movement::BreakJump, FToggleEnum::Right);
 					FToggle(Vars::Misc::Movement::AutoRocketJump, FToggleEnum::Left);
 					FToggle(Vars::Misc::Movement::RocketJumpBoost, FToggleEnum::Right);
+					SetCursorPos({ GetCursorPosX(), GetCursorPosY() + H::Draw.Scale(10) });
 					FToggle(Vars::Misc::Movement::AutoCTap, FToggleEnum::Right);
 					FToggle(Vars::Misc::Movement::AutoFaNJump, FToggleEnum::Left);
 					FToggle(Vars::Misc::Movement::AutoRevJump, FToggleEnum::Right);
@@ -1418,6 +1473,7 @@ void CMenu::MenuMisc(int iTab)
 					FToggle(Vars::Misc::Automation::KartControl, FToggleEnum::Right);
 					FToggle(Vars::Misc::Automation::AntiAutobalance, FToggleEnum::Left);
 					FToggle(Vars::Misc::Automation::AutoClassConfig, FToggleEnum::Right);
+					SetCursorPos({ GetCursorPosX(), GetCursorPosY() + H::Draw.Scale(10) });
 					FToggle(Vars::Misc::Automation::AntiAFK, FToggleEnum::Right);
 					FToggle(Vars::Misc::Automation::AutoF2Ignored, FToggleEnum::Left);
 					FToggle(Vars::Misc::Automation::AutoF1Priority, FToggleEnum::Right);
