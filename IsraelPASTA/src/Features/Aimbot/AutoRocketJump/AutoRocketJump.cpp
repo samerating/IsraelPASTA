@@ -3,6 +3,21 @@
 #include "../../Simulation/ProjectileSimulation/ProjectileSimulation.h"
 #include "../../Simulation/MovementSimulation/MovementSimulation.h"
 
+static float SelectSolution(const std::vector<float>& vSolutions)
+{
+	float flBest = -1.f;
+	for (float flSolution : vSolutions)
+	{
+		if (flSolution > 0.f && (flBest < 0.f || flSolution < flBest))
+			flBest = flSolution;
+	}
+
+	if (flBest > 0.f)
+		return flBest;
+
+	return vSolutions.empty() ? 0.f : vSolutions.front();
+}
+
 bool CAutoRocketJump::ShouldRun(CTFPlayer* pLocal, CTFWeaponBase* pWeapon, CUserCmd* pCmd)
 {
 	if (!pLocal->IsAlive() || pLocal->IsAGhost()
@@ -53,7 +68,7 @@ bool CAutoRocketJump::SetAngles(CTFPlayer* pLocal, CTFWeaponBase* pWeapon, CUser
 		MoveStorage tMoveStorage;
 		if (F::MoveSim.Initialize(pLocal, tMoveStorage, false))
 		{
-			for (int n = 1; n < 10; n++)
+			for (int n = 1; n < 14; n++)
 			{
 				F::MoveSim.RunTick(tMoveStorage);
 				if (!pLocal->IsOnGround() || pLocal->IsSwimming())
@@ -88,7 +103,7 @@ bool CAutoRocketJump::SetAngles(CTFPlayer* pLocal, CTFWeaponBase* pWeapon, CUser
 		auto vSolutions = Math::SolveQuadratic(1.f, flB, flC);
 		if (!vSolutions.empty())
 		{
-			vShootPos += vForward * vSolutions.front();
+			vShootPos += vForward * SelectSolution(vSolutions);
 			m_vAngles.y = flYaw - (Math::Rad2Deg(atan2(vShootPos.y, vShootPos.x)) - flYaw);
 			flYaw = Math::Rad2Deg(atan2(vShootPos.y, vShootPos.x));
 		}
@@ -103,7 +118,7 @@ bool CAutoRocketJump::SetAngles(CTFPlayer* pLocal, CTFWeaponBase* pWeapon, CUser
 		auto vSolutions = Math::SolveQuadratic(1.f, flB, flC);
 		if (!vSolutions.empty())
 		{
-			vShootPos += vForward * vSolutions.front();
+			vShootPos += vForward * SelectSolution(vSolutions);
 			m_vAngles.x = flPitch - (Math::Rad2Deg(atan2(-vShootPos.z, vShootPos.x)) - flPitch);
 		}
 	}
@@ -159,7 +174,7 @@ void CAutoRocketJump::Run(CTFPlayer* pLocal, CTFWeaponBase* pWeapon, CUserCmd* p
 				filter.pSkip = pLocal;
 
 				Vec3 vNew = F::ProjSim.GetOrigin();
-				for (int n = 1; n < 10; n++)
+				for (int n = 1; n < 14; n++)
 				{
 					F::MoveSim.RunTick(tMoveStorage);
 					if (n <= iSkip || n == 1 && G::Reloading)
@@ -248,6 +263,13 @@ void CAutoRocketJump::Run(CTFPlayer* pLocal, CTFWeaponBase* pWeapon, CUserCmd* p
 		m_iFrame++;
 		pCmd->buttons &= ~IN_JUMP;
 
+		if (Vars::Misc::Movement::RocketJumpBoost.Value)
+		{
+			pCmd->buttons |= IN_JUMP;
+			static auto cl_forwardspeed = H::ConVars.FindVar("cl_forwardspeed");
+			pCmd->forwardmove = cl_forwardspeed ? cl_forwardspeed->GetFloat() : 450.f;
+		}
+
 		if (m_iFrame == 1)
 		{
 			if (!bBeggars)
@@ -255,6 +277,7 @@ void CAutoRocketJump::Run(CTFPlayer* pLocal, CTFWeaponBase* pWeapon, CUserCmd* p
 
 			if (m_bFull)
 			{
+				SDK::FixMovement(pCmd, m_vAngles);
 				G::SilentAngles = bCurrGrounded;
 				pCmd->viewangles = m_vAngles;
 			}

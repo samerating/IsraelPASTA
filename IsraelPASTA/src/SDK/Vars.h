@@ -716,6 +716,7 @@ NAMESPACE_BEGIN(Vars)
 			CVar(AutoJumpbug, "Auto jumpbug", false);
 			CVar(BreakJump, "Break jump", false);
 			CVar(AutoRocketJump, "Auto rocket jump", false);
+			CVar(RocketJumpBoost, "Rocket jump boost", false);
 			CVar(AutoCTap, "Auto ctap", false);
 			CVar(AutoFaNJump, "Auto FaN jump", false);
 			CVar(AutoRevJump, "Auto rev jump", false);
