@@ -302,6 +302,10 @@ int CCritHack::GetCritRequest(CUserCmd* pCmd, CTFPlayer* pLocal, CTFWeaponBase* 
 	bool bCanCrit = m_iAvailableCrits > 0 && !m_bCritBanned;
 
 	bool bForce = bCanCrit && Vars::CritHack::ForceCrits.Value;
+	if (bCanCrit && Vars::CritHack::MarketGardenerCrit.Value
+		&& pWeapon->m_iItemDefinitionIndex() == Soldier_t_TheMarketGardener && m_flMarketGardenerAirTime >= 0.38f)
+		bForce = true;
+
 	if (bCanCrit && m_bMelee && Vars::CritHack::AlwaysMeleeCrit.Value
 		&& (Vars::Aimbot::General::AutoShoot.Value ? pCmd->buttons & IN_ATTACK && !(G::OriginalCmd.buttons & IN_ATTACK) : Vars::Aimbot::General::AimType.Value)
 		&& G::AimTarget.m_iEntIndex)
@@ -323,6 +327,18 @@ void CCritHack::Run(CTFPlayer* pLocal, CTFWeaponBase* pWeapon, CUserCmd* pCmd)
 		return;
 
 	UpdateInfo(pLocal, pWeapon);
+
+	if (Vars::CritHack::MarketGardenerCrit.Value && pWeapon->m_iItemDefinitionIndex() == Soldier_t_TheMarketGardener)
+	{
+		if (!pLocal->m_hGroundEntity())
+			m_flMarketGardenerAirTime += TICK_INTERVAL;
+
+		if (m_flMarketGardenerAirTime >= 0.38f)
+			pWeapon->m_flCritTime() = I::GlobalVars->curtime + 1.f;
+	}
+	else
+		m_flMarketGardenerAirTime = 0.f;
+
 	if (pLocal->IsCritBoosted() || pWeapon->m_flCritTime() > I::GlobalVars->curtime || !WeaponCanCrit(pWeapon))
 		return;
 

@@ -430,6 +430,7 @@ NAMESPACE_BEGIN(Vars)
 		CVar(AvoidRandomCrits, "Avoid random crits", false);
 		CVar(AlwaysMeleeCrit, "Always melee crit", false);
 		CVar(CritEffects, "Crit effects", false);
+		CVar(MarketGardenerCrit, "Market gardener crit", false);
 	NAMESPACE_END(CritHack)
 
 	NAMESPACE_BEGIN(Backtrack)

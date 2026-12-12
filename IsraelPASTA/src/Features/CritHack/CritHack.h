@@ -41,6 +41,7 @@ private:
 
 	bool m_bCritBanned = false;
 	float m_flDamageTilFlip = 0;
+	float m_flMarketGardenerAirTime = 0.f;
 
 	float m_flDamage = 0.f;
 	float m_flCost = 0.f;
