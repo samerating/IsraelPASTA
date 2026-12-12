@@ -9,6 +9,9 @@ MAKE_HOOK(CClientModeShared_OverrideView, U::Memory.GetVirtual(I::ClientModeShar
 
 	CALL_ORIGINAL(rcx, pView);
 
+	if (Vars::Visuals::UI::AspectRatio.Value)
+		pView->m_flAspectRatio = Vars::Visuals::UI::AspectRatio.Value;
+
 	if (auto pLocal = H::Entities.GetLocal(); pLocal && pView)
 	{
 		F::Visuals.FOV(pLocal, pView);
