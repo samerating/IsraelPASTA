@@ -732,6 +732,12 @@ void CMenu::MenuHVH(int iTab)
 						FSlider(Vars::AntiAim::SubtleTicks, FSliderEnum::Left);
 					}
 					PopTransparent();
+					PushTransparent(Vars::AntiAim::YawReal.Value != Vars::AntiAim::YawEnum::AllAngles && Vars::AntiAim::YawFake.Value != Vars::AntiAim::YawEnum::AllAngles && Vars::AntiAim::PitchReal.Value != Vars::AntiAim::PitchRealEnum::AllAngles && Vars::AntiAim::PitchFake.Value != Vars::AntiAim::PitchFakeEnum::AllAngles);
+					{
+						FSlider(Vars::AntiAim::AllAnglesYawSpeed, FSliderEnum::Left);
+						FSlider(Vars::AntiAim::AllAnglesPitchTicks, FSliderEnum::Right);
+					}
+					PopTransparent();
 					SetCursorPos({ GetWindowWidth() / 2 + GetStyle().WindowPadding.x / 2, GetRowPos() + H::Draw.Scale(8) });
 					FToggle(Vars::AntiAim::MinWalk, FToggleEnum::Left);
 					FToggle(Vars::AntiAim::NoJitterOnShot, FToggleEnum::Right);

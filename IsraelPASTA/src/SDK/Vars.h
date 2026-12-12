@@ -480,16 +480,16 @@ NAMESPACE_BEGIN(Vars)
 	NAMESPACE_BEGIN(AntiAim, Antiaim)
 		CVar(Enabled, VA_LIST("Enabled", "Antiaim enabled"), false);
 		CVarEnum(PitchReal, "Real pitch", 0, NONE, nullptr,
-			VA_LIST("None", "Up", "Down", "Zero", "Jitter", "Reverse jitter", "Subtle"),
-			None, Up, Down, Zero, Jitter, ReverseJitter, Subtle);
+			VA_LIST("None", "Up", "Down", "Zero", "Jitter", "Reverse jitter", "Subtle", "All angles"),
+			None, Up, Down, Zero, Jitter, ReverseJitter, Subtle, AllAngles);
 		CVarEnum(PitchFake, "Fake pitch", 0, NONE, nullptr,
-			VA_LIST("None", "Up", "Down", "Jitter", "Reverse jitter", "Subtle"),
-			None, Up, Down, Jitter, ReverseJitter, Subtle);
-		Enum(Yaw, Forward, Left, Right, Backwards, Edge, Jitter, Spin, Subtle);
+			VA_LIST("None", "Up", "Down", "Jitter", "Reverse jitter", "Subtle", "All angles"),
+			None, Up, Down, Jitter, ReverseJitter, Subtle, AllAngles);
+		Enum(Yaw, Forward, Left, Right, Backwards, Edge, Jitter, Spin, Subtle, AllAngles);
 		CVarValues(YawReal, "Real yaw", 0, NONE, nullptr,
-			"Forward", "Left", "Right", "Backwards", "Edge", "Jitter", "Spin", "Subtle");
+			"Forward", "Left", "Right", "Backwards", "Edge", "Jitter", "Spin", "Subtle", "All angles");
 		CVarValues(YawFake, "Fake yaw", 0, NONE, nullptr,
-			"Forward", "Left", "Right", "Backwards", "Edge", "Jitter", "Spin", "Subtle");
+			"Forward", "Left", "Right", "Backwards", "Edge", "Jitter", "Spin", "Subtle", "All angles");
 		Enum(YawMode, View, Target);
 		CVarValues(RealYawBase, "Real base", 0, NONE, nullptr,
 			"View", "Target");
@@ -506,6 +506,8 @@ NAMESPACE_BEGIN(Vars)
 		CVar(SubtleAngle, "Subtle yaw", 8.f, SLIDER_CLAMP | SLIDER_PRECISION, 1.f, 30.f, 1.f);
 		CVar(SubtlePitch, "Subtle pitch", 4.f, SLIDER_CLAMP | SLIDER_PRECISION, 0.f, 15.f, 1.f);
 		CVar(SubtleTicks, "Subtle ticks", 6, SLIDER_CLAMP, 1, 32);
+		CVar(AllAnglesYawSpeed, "All angles yaw speed", 15.f, SLIDER_PRECISION, -30.f, 30.f);
+		CVar(AllAnglesPitchTicks, "All angles pitch ticks", 24, SLIDER_CLAMP, 4, 128);
 
 		CVar(AntiAimLines, "Antiaim lines", false, NOSAVE);
 	NAMESPACE_END(AntiAim)

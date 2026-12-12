@@ -127,6 +127,11 @@ float CAntiAim::GetYawOffset(CTFPlayer* pEntity, bool bFake)
 	case Vars::AntiAim::YawEnum::Jitter: return (bFake ? Vars::AntiAim::FakeYawValue.Value : Vars::AntiAim::RealYawValue.Value) * iJitter;
 	case Vars::AntiAim::YawEnum::Spin: return fmod(I::GlobalVars->tickcount * Vars::AntiAim::SpinSpeed.Value + 180.f, 360.f) - 180.f;
 	case Vars::AntiAim::YawEnum::Subtle: return SubtleSign(bFake) * Vars::AntiAim::SubtleAngle.Value;
+	case Vars::AntiAim::YawEnum::AllAngles:
+	{
+		const float flStep = I::GlobalVars->tickcount * Vars::AntiAim::AllAnglesYawSpeed.Value;
+		return fmod(flStep + 180.f, 360.f) - 180.f + (bFake ? 180.f : 0.f);
+	}
 	}
 	return 0.f;
 }
@@ -181,6 +186,14 @@ float CAntiAim::GetPitch(float flCurPitch)
 	case Vars::AntiAim::PitchRealEnum::Jitter: flRealPitch = -89.f * iJitter; break;
 	case Vars::AntiAim::PitchRealEnum::ReverseJitter: flRealPitch = 89.f * iJitter; break;
 	case Vars::AntiAim::PitchRealEnum::Subtle: flRealPitch = SubtleSign(false) * Vars::AntiAim::SubtlePitch.Value; break;
+	case Vars::AntiAim::PitchRealEnum::AllAngles:
+	{
+		static constexpr float flPitch[] = { -89.f, 0.f, 89.f, 0.f };
+		int iPeriod = Vars::AntiAim::AllAnglesPitchTicks.Value;
+		if (iPeriod < 4) iPeriod = 4;
+		flRealPitch = flPitch[(I::GlobalVars->tickcount / iPeriod) % 4];
+		break;
+	}
 	}
 
 	switch (Vars::AntiAim::PitchFake.Value)
@@ -190,6 +203,14 @@ float CAntiAim::GetPitch(float flCurPitch)
 	case Vars::AntiAim::PitchFakeEnum::Jitter: flFakePitch = -89.f * iJitter; break;
 	case Vars::AntiAim::PitchFakeEnum::ReverseJitter: flFakePitch = 89.f * iJitter; break;
 	case Vars::AntiAim::PitchFakeEnum::Subtle: flFakePitch = SubtleSign(true) * Vars::AntiAim::SubtlePitch.Value; break;
+	case Vars::AntiAim::PitchFakeEnum::AllAngles:
+	{
+		static constexpr float flPitch[] = { -89.f, 0.f, 89.f, 0.f };
+		int iPeriod = Vars::AntiAim::AllAnglesPitchTicks.Value;
+		if (iPeriod < 4) iPeriod = 4;
+		flFakePitch = flPitch[(I::GlobalVars->tickcount / iPeriod + 2) % 4];
+		break;
+	}
 	}
 
 	if (Vars::AntiAim::PitchReal.Value && Vars::AntiAim::PitchFake.Value)
