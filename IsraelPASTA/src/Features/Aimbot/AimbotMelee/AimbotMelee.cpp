@@ -575,6 +575,28 @@ void CAimbotMelee::Run(CTFPlayer* pLocal, CTFWeaponBase* pWeapon, CUserCmd* pCmd
 
 	if (F::AimbotGlobal.ShouldHoldAttack(pWeapon))
 		pCmd->buttons |= IN_ATTACK;
+
+	if (Vars::Aimbot::Melee::MeleeAssist.Value)
+	{
+		auto vTargets = F::AimbotGlobal.ManageTargets(GetTargets, pLocal, pWeapon, Vars::Aimbot::General::TargetSelectionEnum::Distance);
+		if (!vTargets.empty())
+		{
+			auto& tTarget = vTargets.front();
+			const Vec3 vEye = pLocal->GetShootPos();
+			const float flRange = pWeapon->GetSwingRange() * 1.25f;
+			if (vEye.DistToSqr(tTarget.m_vPos) < flRange * flRange)
+			{
+				Vec3 vAngles = Math::CalcAngle(vEye, tTarget.m_vPos);
+				SDK::FixMovement(pCmd, vAngles);
+				pCmd->viewangles = vAngles;
+				G::SilentAngles = true;
+				if (G::CanPrimaryAttack)
+					pCmd->buttons |= IN_ATTACK;
+			}
+		}
+		return;
+	}
+
 	if (!Vars::Aimbot::General::AimType.Value
 		|| !F::AimbotGlobal.ShouldAim() && pWeapon->m_flSmackTime() < 0.f)
 		return;

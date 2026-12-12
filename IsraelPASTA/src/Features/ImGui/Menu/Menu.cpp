@@ -429,6 +429,7 @@ void CMenu::MenuAimbot(int iTab)
 				if (Section("Melee", 8))
 				{
 					FToggle(Vars::Aimbot::Melee::AutoBackstab, FToggleEnum::Left);
+					FToggle(Vars::Aimbot::Melee::MeleeAssist, FToggleEnum::Right);
 					FToggle(Vars::Aimbot::Melee::IgnoreRazorback, FToggleEnum::Right);
 					FToggle(Vars::Aimbot::Melee::SwingPrediction, FToggleEnum::Left);
 					FToggle(Vars::Aimbot::Melee::WhipTeam, FToggleEnum::Right);
@@ -1416,6 +1417,7 @@ void CMenu::MenuMisc(int iTab)
 					FToggle(Vars::Misc::Automation::TauntControl, FToggleEnum::Left);
 					FToggle(Vars::Misc::Automation::KartControl, FToggleEnum::Right);
 					FToggle(Vars::Misc::Automation::AntiAutobalance, FToggleEnum::Left);
+					FToggle(Vars::Misc::Automation::AutoClassConfig, FToggleEnum::Right);
 					FToggle(Vars::Misc::Automation::AntiAFK, FToggleEnum::Right);
 					FToggle(Vars::Misc::Automation::AutoF2Ignored, FToggleEnum::Left);
 					FToggle(Vars::Misc::Automation::AutoF1Priority, FToggleEnum::Right);

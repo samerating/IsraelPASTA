@@ -389,6 +389,7 @@ NAMESPACE_BEGIN(Vars)
 
 		NAMESPACE_BEGIN(Melee)
 			CVar(AutoBackstab, "Auto backstab", true);
+			CVar(MeleeAssist, "Melee assist", false);
 			CVar(IgnoreRazorback, "Ignore razorback", false);
 			CVar(SwingPrediction, "Swing prediction", true);
 			CVar(WhipTeam, "Whip team", false);
@@ -757,6 +758,7 @@ NAMESPACE_BEGIN(Vars)
 			CVar(TauntControl, "Taunt control", false);
 			CVar(KartControl, "Kart control", false);
 			CVar(AntiAutobalance, "Anti-autobalance", false);
+			CVar(AutoClassConfig, "Auto class config", false);
 			CVar(AntiAFK, "Anti-AFK", false);
 			CVar(AutoF2Ignored, "Auto F2 ignored", false);
 			CVar(AutoF1Priority, "Auto F1 priority", false);

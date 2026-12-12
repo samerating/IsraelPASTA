@@ -5,10 +5,26 @@
 #include "../Players/PlayerUtils.h"
 #include "../Aimbot/AutoRocketJump/AutoRocketJump.h"
 #include "../AntiCheatCompatibility/AntiCheatCompatibility.h"
+#include "../Configs/Configs.h"
 
 void CMisc::RunPre(CTFPlayer* pLocal, CUserCmd* pCmd)
 {
 	CheatsBypass();
+
+	{
+		static int iLastClass = 0;
+		static const char* szClasses[10] = { nullptr, "scout", "soldier", "pyro", "demoman", "heavy", "engineer", "medic", "sniper", "spy" };
+
+		const int iClass = pLocal ? pLocal->m_iClass() : 0;
+		if (Vars::Misc::Automation::AutoClassConfig.Value && iClass > 0 && iClass < 10 && iClass != iLastClass)
+		{
+			F::Configs.LoadConfig(szClasses[iClass], false);
+			iLastClass = iClass;
+		}
+		else if (!Vars::Misc::Automation::AutoClassConfig.Value)
+			iLastClass = 0;
+	}
+
 	WeaponSway();
 	AntiAFK(pLocal, pCmd);
 	InstantRespawnMVM(pLocal);
