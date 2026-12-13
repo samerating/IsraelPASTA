@@ -299,7 +299,7 @@ void CChams::RenderHandler(const DrawModelState_t& pState, const ModelRenderInfo
 
 bool CChams::RenderViewmodel(void* rcx, int flags, int* iReturn)
 {
-	if (F::KunaiSkin.m_pMaterial && !reinterpret_cast<CBaseAnimating*>(rcx)->IsValid())
+	if (F::KunaiSkin.m_pMaterial)
 	{
 		if (auto pWeapon = H::Entities.GetWeapon(); pWeapon && pWeapon->m_iItemDefinitionIndex() == Spy_t_ConniversKunai)
 		{
@@ -316,7 +316,7 @@ bool CChams::RenderViewmodel(void* rcx, int flags, int* iReturn)
 		}
 	}
 
-	if (Vars::Visuals::Comfort::WeaponOutline.Value && !reinterpret_cast<CBaseAnimating*>(rcx)->IsValid())
+	if (Vars::Visuals::Comfort::WeaponOutline.Value)
 	{
 		auto pOutline = F::Materials.GetMaterial(FNV1A::Hash32Const("Wireframe"));
 		if (pOutline && pOutline->m_pMaterial)
