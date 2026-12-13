@@ -556,6 +556,8 @@ void CVisuals::FOV(CTFPlayer* pLocal, CViewSetup* pView)
 
 void CVisuals::ThirdPerson(CTFPlayer* pLocal, CViewSetup* pView)
 {
+	static Vec3 vLastOrigin = {};
+
 	if (!pLocal->IsAlive() || F::Spectate.HasTarget())
 		return I::Input->CAM_ToFirstPerson();
 
@@ -566,7 +568,10 @@ void CVisuals::ThirdPerson(CTFPlayer* pLocal, CViewSetup* pView)
 	if (Vars::Visuals::Thirdperson::Enabled.Value && !SDK::CleanScreenshot() || bForce)
 		I::Input->CAM_ToThirdPerson();
 	else
+	{
 		I::Input->CAM_ToFirstPerson();
+		vLastOrigin = {};
+	}
 	pLocal->ThirdPersonSwitch();
 
 	static auto cam_ideallag = H::ConVars.FindVar("cam_ideallag");
@@ -594,10 +599,16 @@ void CVisuals::ThirdPerson(CTFPlayer* pLocal, CViewSetup* pView)
 			CGameTrace trace = {};
 			CTraceFilterWorldAndPropsOnly filter = {};
 			SDK::TraceHull(vStart, vEnd, vMins, vMaxs, MASK_SOLID, &filter, &trace);
-			vEnd = trace.endpos;
+			if (trace.fraction < 1.f)
+				vEnd = trace.endpos - (vEnd - vStart).Normalized() * (8.f * flScale);
 		}
 
-		pView->origin = vEnd;
+		if (vLastOrigin == Vec3{})
+			vLastOrigin = vEnd;
+		else
+			vLastOrigin = vLastOrigin.Lerp(vEnd, Vars::Visuals::Thirdperson::Smooth.Value);
+
+		pView->origin = vLastOrigin;
 	}
 }
 

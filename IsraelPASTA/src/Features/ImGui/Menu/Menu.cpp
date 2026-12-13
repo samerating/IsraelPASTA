@@ -1201,6 +1201,7 @@ void CMenu::MenuVisuals(int iTab)
 					FSlider(Vars::Visuals::Thirdperson::Distance);
 					FSlider(Vars::Visuals::Thirdperson::Right);
 					FSlider(Vars::Visuals::Thirdperson::Up);
+					FSlider(Vars::Visuals::Thirdperson::Smooth);
 				} EndSection();
 				if (Section("Comfort", 8))
 				{
