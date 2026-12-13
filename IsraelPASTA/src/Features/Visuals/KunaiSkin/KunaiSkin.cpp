@@ -1,6 +1,7 @@
 #include "KunaiSkin.h"
 
 #include <cmath>
+#include <string>
 
 namespace
 {
@@ -82,15 +83,17 @@ void CKunaiSkin::Initialize()
 	pTexture->SetTextureRegenerator(&s_Regen);
 	pTexture->Download();
 
-	KeyValues* kv = new KeyValues(s_szMaterial);
-	if (!kv->LoadFromBuffer(s_szMaterial,
+	const std::string sVMT =
 		"\"UnlitGeneric\""
 		"\n{"
-		"\n\t\"$basetexture\" \"" s_szTexture "\""
+		"\n\t\"$basetexture\" \"" + std::string(s_szTexture) + "\""
 		"\n\t\"$vertexcolor\" \"1\""
 		"\n\t\"$vertexalpha\" \"1\""
 		"\n\t\"$nolod\" \"1\""
-		"\n}"))
+		"\n}";
+
+	KeyValues* kv = new KeyValues(s_szMaterial);
+	if (!kv->LoadFromBuffer(s_szMaterial, sVMT.c_str()))
 		return;
 
 	m_pMaterial = I::MaterialSystem->CreateMaterial(s_szMaterial, kv);
