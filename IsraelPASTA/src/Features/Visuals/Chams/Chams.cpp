@@ -299,7 +299,7 @@ void CChams::RenderHandler(const DrawModelState_t& pState, const ModelRenderInfo
 
 bool CChams::RenderViewmodel(void* rcx, int flags, int* iReturn)
 {
-	if (Vars::Visuals::Comfort::KunaiSkin.Value && F::KunaiSkin.m_pMaterial && !reinterpret_cast<CBaseAnimating*>(rcx)->IsValid())
+	if (F::KunaiSkin.m_pMaterial && !reinterpret_cast<CBaseAnimating*>(rcx)->IsValid())
 	{
 		if (auto pWeapon = H::Entities.GetWeapon(); pWeapon && pWeapon->m_iItemDefinitionIndex() == Spy_t_ConniversKunai)
 		{

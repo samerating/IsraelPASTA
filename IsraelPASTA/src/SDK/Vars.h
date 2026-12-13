@@ -716,7 +716,6 @@ NAMESPACE_BEGIN(Vars)
 			CVar(MotionBlurStrength, "Motion blur strength", 0.5f, VISUAL | SLIDER_CLAMP | SLIDER_PRECISION, 0.f, 2.f, 0.1f);
 			CVar(WeaponOutline, "Weapon outline", false, VISUAL);
 			CVar(OutlineColor, "Outline color", Color_t(50, 150, 255, 255), VISUAL);
-			CVar(KunaiSkin, "Kunai skin", false, VISUAL);
 			CVarEnum(GraphicsPreset, "Graphics preset", 0, NONE, nullptr,
 				VA_LIST("Off", "Potato", "Comfort", "High"),
 				Off, Potato, Comfort, High);
