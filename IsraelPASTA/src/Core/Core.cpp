@@ -4,6 +4,7 @@
 #include "../BytePatches/BytePatches.h"
 #include "../Features/Configs/Configs.h"
 #include "../Features/Music/Music.h"
+#include "../Features/Visuals/KunaiSkin/KunaiSkin.h"
 #include "../Features/ImGui/Menu/Menu.h"
 #include "../Features/EnginePrediction/EnginePrediction.h"
 #include "../Features/Visuals/Materials/Materials.h"
@@ -114,6 +115,7 @@ void CCore::Load()
 	if (m_bUnload = m_bFailed2 = !U::Hooks.Initialize() || !U::BytePatches.Initialize() || !H::Events.Initialize())
 		return;
 	F::Materials.LoadMaterials();
+	F::KunaiSkin.Initialize();
 	H::Fonts.Reload();
 	F::Configs.LoadConfig(F::Configs.m_sCurrentConfig, false);
 	F::Music.Initialize();
@@ -172,6 +174,7 @@ void CCore::Unload()
 	Sleep(250);
 	F::EnginePrediction.Unload();
 	H::ConVars.Restore();
+	F::KunaiSkin.Shutdown();
 	F::Materials.UnloadMaterials();
 
 	if (m_bFailed2)

@@ -2,6 +2,7 @@
 
 #include "../Groups/Groups.h"
 #include "../Materials/Materials.h"
+#include "../KunaiSkin/KunaiSkin.h"
 #include "../FakeAngle/FakeAngle.h"
 #include "../../Backtrack/Backtrack.h"
 
@@ -298,6 +299,23 @@ void CChams::RenderHandler(const DrawModelState_t& pState, const ModelRenderInfo
 
 bool CChams::RenderViewmodel(void* rcx, int flags, int* iReturn)
 {
+	if (Vars::Visuals::Comfort::KunaiSkin.Value && F::KunaiSkin.m_pMaterial && !reinterpret_cast<CBaseAnimating*>(rcx)->IsValid())
+	{
+		if (auto pWeapon = H::Entities.GetWeapon(); pWeapon && pWeapon->m_iItemDefinitionIndex() == Spy_t_ConniversKunai)
+		{
+			Begin();
+			I::ModelRender->ForcedMaterialOverride(F::KunaiSkin.m_pMaterial);
+
+			static auto CBaseAnimating_InternalDrawModel = U::Hooks.m_mHooks["CBaseAnimating_InternalDrawModel"];
+			const int iResult = CBaseAnimating_InternalDrawModel->Call<int>(rcx, flags);
+			if (iReturn)
+				*iReturn = iResult;
+
+			End();
+			return true;
+		}
+	}
+
 	if (Vars::Visuals::Comfort::WeaponOutline.Value && !reinterpret_cast<CBaseAnimating*>(rcx)->IsValid())
 	{
 		auto pOutline = F::Materials.GetMaterial(FNV1A::Hash32Const("Wireframe"));
