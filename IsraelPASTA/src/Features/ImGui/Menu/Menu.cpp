@@ -16,43 +16,25 @@
 #include "../../World/World.h"
 #include "../../Simulation/ProjectileSimulation/ProjectileSimulation.h"
 
-static void DrawRotatingIsrael(ImDrawList* pDrawList, const ImVec2& vCenter, float flSize, float flRot)
+static void DrawRotatingStar(ImDrawList* pDrawList, const ImVec2& vCenter, float flRadius, float flRot)
 {
-	const float flCos = cosf(flRot), flSin = sinf(flRot);
-	const auto Rotate = [&](ImVec2 vPoint)
+	const auto Point = [&](float flDeg)
 	{
-		vPoint -= vCenter;
-		return ImVec2(vCenter.x + vPoint.x * flCos - vPoint.y * flSin, vCenter.y + vPoint.x * flSin + vPoint.y * flCos);
+		const float flRad = flRot + flDeg * (3.14159265f / 180.f);
+		return ImVec2(vCenter.x + cosf(flRad) * flRadius, vCenter.y + sinf(flRad) * flRadius);
 	};
 
-	const float flW = flSize, flH = flSize * 0.62f;
-	const ImVec2 tl = Rotate({ vCenter.x - flW, vCenter.y - flH });
-	const ImVec2 tr = Rotate({ vCenter.x + flW, vCenter.y - flH });
-	const ImVec2 br = Rotate({ vCenter.x + flW, vCenter.y + flH });
-	const ImVec2 bl = Rotate({ vCenter.x - flW, vCenter.y + flH });
+	const ImVec2 a = Point(-90.f), b = Point(30.f), c = Point(150.f);
+	const ImVec2 d = Point(90.f), e = Point(-30.f), f = Point(210.f);
 
 	const ImU32 tBlue = ImColor(36, 84, 185, 255);
 	const ImU32 tWhite = ImColor(245, 245, 245, 255);
-	const float flStripe = flH * 2.f / 6.f;
+	const float flThickness = H::Draw.Scale(2);
 
-	const auto Lerp = [](const ImVec2& a, const ImVec2& b, float t) { return ImVec2(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t); };
-	const ImVec2 l1t = Lerp(tl, bl, 0.f), l1b = Lerp(tl, bl, 1.f / 6.f);
-	const ImVec2 l2t = Lerp(tl, bl, 1.f / 6.f), l2b = Lerp(tl, bl, 2.f / 6.f);
-
-	pDrawList->AddQuadFilled(tl, tr, Lerp(tr, br, 1.f / 6.f), l1b, tBlue);
-	pDrawList->AddQuadFilled(l2t, Lerp(tr, br, 1.f / 6.f), Lerp(tr, br, 2.f / 6.f), l2b, tWhite);
-	pDrawList->AddQuadFilled(Lerp(tl, bl, 5.f / 6.f), Lerp(tr, br, 5.f / 6.f), br, bl, tBlue);
-	pDrawList->AddQuadFilled(l1b, Lerp(tr, br, 1.f / 6.f), Lerp(tr, br, 2.f / 6.f), l2b, tWhite);
-
-	const ImVec2 cTop = Rotate({ vCenter.x, vCenter.y - flH * 0.75f });
-	const ImVec2 cBL = Rotate({ vCenter.x - flW * 0.62f, vCenter.y + flH * 0.6f });
-	const ImVec2 cBR = Rotate({ vCenter.x + flW * 0.62f, vCenter.y + flH * 0.6f });
-	const ImVec2 cBottom = Rotate({ vCenter.x, vCenter.y + flH * 0.75f });
-	const ImVec2 cTL = Rotate({ vCenter.x - flW * 0.62f, vCenter.y - flH * 0.6f });
-	const ImVec2 cTR = Rotate({ vCenter.x + flW * 0.62f, vCenter.y - flH * 0.6f });
-
-	pDrawList->AddTriangleFilled(cTop, cBL, cBR, tBlue);
-	pDrawList->AddTriangleFilled(cBottom, cTL, cTR, tBlue);
+	pDrawList->AddTriangleFilled(a, b, c, tBlue);
+	pDrawList->AddTriangleFilled(d, e, f, tBlue);
+	pDrawList->AddTriangle(a, b, c, tWhite, flThickness);
+	pDrawList->AddTriangle(d, e, f, tWhite, flThickness);
 }
 
 void CMenu::DrawMenu()
@@ -138,7 +120,7 @@ void CMenu::DrawMenu()
 		RenderTwoToneBackground(flSize, {}, F::Render.Background1, F::Render.Background2, 0.f, false);
 		pDrawList->PopClipRect();
 
-		DrawRotatingIsrael(pDrawList, vDrawPos + ImVec2(flSize * 0.5f, vWindowSize.y - H::Draw.Scale(28)), H::Draw.Scale(26), GetTime() * 0.6f);
+		DrawRotatingStar(pDrawList, vDrawPos + ImVec2(flSize * 0.5f, vWindowSize.y - H::Draw.Scale(36)), H::Draw.Scale(32), GetTime() * 0.6f);
 
 		static int iTab = 0, iAimbotTab = 0, iVisualsTab = 0, iLogsTab = 0, iSettingsTab = 0;
 		PushFont(F::Render.FontBold);
