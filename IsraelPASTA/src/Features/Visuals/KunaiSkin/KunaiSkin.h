@@ -8,6 +8,7 @@ public:
 	void Shutdown();
 
 	IMaterial* m_pMaterial = nullptr;
+	bool m_bInitialized = false;
 };
 
 ADD_FEATURE(CKunaiSkin, KunaiSkin);

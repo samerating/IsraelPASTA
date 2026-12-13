@@ -76,6 +76,10 @@ namespace
 
 void CKunaiSkin::Initialize()
 {
+	if (m_bInitialized)
+		return;
+	m_bInitialized = true;
+
 	ITexture* pTexture = I::MaterialSystem->CreateProceduralTexture(s_szTexture, "World", 256, 256, IMAGE_FORMAT_RGBA8888, 0);
 	if (!pTexture)
 		return;
@@ -103,6 +107,10 @@ void CKunaiSkin::Initialize()
 
 void CKunaiSkin::Shutdown()
 {
+	if (!m_bInitialized)
+		return;
+	m_bInitialized = false;
+
 	if (!m_pMaterial)
 		return;
 
