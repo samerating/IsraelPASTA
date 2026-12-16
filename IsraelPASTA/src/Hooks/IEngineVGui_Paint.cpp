@@ -27,7 +27,7 @@ MAKE_HOOK(IEngineVGui_Paint, U::Memory.GetVirtual(I::EngineVGui, 14), void,
 	{
 		H::Draw.UpdateKeyStrings();
 	}
-	else if (iMode & PAINT_INGAMEPANELS && !SDK::CleanScreenshot())
+	else if (iMode & PAINT_INGAMEPANELS && !SDK::CleanScreenshot() && !SDK::HideCheat())
 	{
 		H::Draw.UpdateScreenSize();
 		H::Draw.UpdateW2SMatrix();

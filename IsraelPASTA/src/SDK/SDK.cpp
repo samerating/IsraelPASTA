@@ -1,5 +1,7 @@
 #include "SDK.h"
 
+#include <tlhelp32.h>
+
 #include "../Features/ImGui/Notifications/Notifications.h"
 #include "../Features/ImGui/Menu/Menu.h"
 #include "../Features/EnginePrediction/EnginePrediction.h"
@@ -940,4 +942,45 @@ void SDK::GetProjectileFireSetup(CTFPlayer* pPlayer, const Vec3& vAngIn, Vec3 vO
 bool SDK::CleanScreenshot()
 {
 	return Vars::Visuals::UI::CleanScreenshots.Value && I::EngineClient->IsTakingScreenshot();
+}
+
+bool SDK::IsRecording()
+{
+	static const char* szRecorders[] = {
+		"obs64.exe", "obs32.exe", "obs.exe", "streamlabsobs.exe",
+		"streamlabsdesktop.exe", "xsplit.core.exe", "bandicam.exe",
+		"fraps.exe", "sharex.exe", "nvidia share.exe", "shadowplay.exe"
+	};
+
+	HANDLE hSnapshot = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+	if (hSnapshot == INVALID_HANDLE_VALUE)
+		return false;
+
+	PROCESSENTRY32 tEntry = {};
+	tEntry.dwSize = sizeof(tEntry);
+	bool bFound = false;
+
+	if (Process32First(hSnapshot, &tEntry))
+	{
+		do
+		{
+			for (const char* szName : szRecorders)
+			{
+				if (!_stricmp(tEntry.szExeFile, szName))
+				{
+					bFound = true;
+					break;
+				}
+			}
+		}
+		while (!bFound && Process32Next(hSnapshot, &tEntry));
+	}
+
+	CloseHandle(hSnapshot);
+	return bFound;
+}
+
+bool SDK::HideCheat()
+{
+	return Vars::Visuals::UI::HideOnRecording.Value && IsRecording();
 }

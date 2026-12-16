@@ -15,7 +15,7 @@ MAKE_HOOK(IVModelRender_DrawModelExecute, U::Memory.GetVirtual(I::ModelRender, 1
 {
 	DEBUG_RETURN(IVModelRender_DrawModelExecute, rcx, pState, pInfo, pBoneToWorld);
 
-	if (I::EngineVGui->IsGameUIVisible() || SDK::CleanScreenshot()
+	if (I::EngineVGui->IsGameUIVisible() || SDK::CleanScreenshot() || SDK::HideCheat()
 		|| F::CameraWindow.m_bDrawing || !F::Materials.m_bLoaded || G::Unload)
 		return CALL_ORIGINAL(rcx, pState, pInfo, pBoneToWorld);
 
@@ -59,7 +59,7 @@ MAKE_HOOK(CBaseViewModel_DrawModel, S::CBaseViewModel_DrawModel(), int,
 {
 	DEBUG_RETURN(CBaseAnimating_DrawModel, rcx, flags);
 
-	if (s_bDrawingViewmodel || I::EngineVGui->IsGameUIVisible() || SDK::CleanScreenshot()
+	if (s_bDrawingViewmodel || I::EngineVGui->IsGameUIVisible() || SDK::CleanScreenshot() || SDK::HideCheat()
 		|| F::CameraWindow.m_bDrawing || !F::Materials.m_bLoaded || G::Unload)
 		return CALL_ORIGINAL(rcx, flags);
 

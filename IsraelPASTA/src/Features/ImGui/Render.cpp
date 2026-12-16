@@ -38,7 +38,7 @@ void CRender::Render(IDirect3DDevice9* pDevice)
 		const float flDelta = fabsf(Math::NormalizeAngle(vAngles.y - vLastAngles.y)) + fabsf(Math::NormalizeAngle(vAngles.x - vLastAngles.x));
 		vLastAngles = vAngles;
 
-		if (Vars::Visuals::Comfort::MotionBlur.Value && flDelta > 0.f)
+		if (Vars::Visuals::Comfort::MotionBlur.Value && flDelta > 0.f && !SDK::HideCheat())
 		{
 			float flAlpha = flDelta * Vars::Visuals::Comfort::MotionBlurStrength.Value / 90.f;
 			if (flAlpha > 0.5f) flAlpha = 0.5f;
@@ -49,7 +49,8 @@ void CRender::Render(IDirect3DDevice9* pDevice)
 		}
 	}
 
-	F::Menu.Render();
+	if (!SDK::HideCheat())
+		F::Menu.Render();
 
 	ImGui::EndFrame();
 	ImGui::Render();
