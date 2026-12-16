@@ -71,12 +71,6 @@ void CAimbot::Run(CTFPlayer* pLocal, CTFWeaponBase* pWeapon, CUserCmd* pCmd)
 {
 	Store(false);
 
-	if (SDK::HideCheat())
-	{
-		G::Attacking = SDK::IsAttacking(pLocal, pWeapon, pCmd, true);
-		return;
-	}
-
 	RunMain(pLocal, pWeapon, pCmd);
 
 	G::Attacking = SDK::IsAttacking(pLocal, pWeapon, pCmd, true);
