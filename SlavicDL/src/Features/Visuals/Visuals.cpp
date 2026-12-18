@@ -1,5 +1,7 @@
 #include "Visuals.h"
 
+#include <cmath>
+
 #include "../Simulation/ProjectileSimulation/ProjectileSimulation.h"
 #include "../Aimbot/AimbotProjectile/AimbotProjectile.h"
 #include "../Aimbot/Aimbot.h"
@@ -556,7 +558,7 @@ void CVisuals::FOV(CTFPlayer* pLocal, CViewSetup* pView)
 
 void CVisuals::ThirdPerson(CTFPlayer* pLocal, CViewSetup* pView)
 {
-	static Vec3 vLastOrigin = {};
+	static Vec3 vLastOffset = {};
 
 	if (!pLocal->IsAlive() || F::Spectate.HasTarget())
 		return I::Input->CAM_ToFirstPerson();
@@ -570,7 +572,7 @@ void CVisuals::ThirdPerson(CTFPlayer* pLocal, CViewSetup* pView)
 	else
 	{
 		I::Input->CAM_ToFirstPerson();
-		vLastOrigin = {};
+		vLastOffset = {};
 	}
 	pLocal->ThirdPersonSwitch();
 
@@ -603,12 +605,21 @@ void CVisuals::ThirdPerson(CTFPlayer* pLocal, CViewSetup* pView)
 				vEnd = trace.endpos - (vEnd - vStart).Normalized() * (8.f * flScale);
 		}
 
-		if (vLastOrigin == Vec3{})
-			vLastOrigin = vEnd;
+		const Vec3 vTargetOffset = vEnd - vStart;
+		if (vLastOffset == Vec3{})
+			vLastOffset = vTargetOffset;
 		else
-			vLastOrigin = vLastOrigin.Lerp(vEnd, Vars::Visuals::Thirdperson::Smooth.Value);
+		{
+			float flT = Vars::Visuals::Thirdperson::Smooth.Value;
+			if (flT < 0.01f) flT = 0.01f;
+			if (flT > 0.99f) flT = 0.99f;
 
-		pView->origin = vLastOrigin;
+			const float flFrames = I::GlobalVars->frametime > 0.f ? I::GlobalVars->frametime * 60.f : 1.f;
+			const float flAlpha = 1.f - powf(1.f - flT, flFrames);
+			vLastOffset = vLastOffset.Lerp(vTargetOffset, flAlpha);
+		}
+
+		pView->origin = vStart + vLastOffset;
 	}
 }
 

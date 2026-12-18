@@ -554,7 +554,7 @@ NAMESPACE_BEGIN(Vars)
 			CVar(Distance, "Thirdperson distance", 150.f, VISUAL | SLIDER_PRECISION, 0.f, 400.f, 10.f);
 			CVar(Right, "Thirdperson right", 0.f, VISUAL | SLIDER_PRECISION, -100.f, 100.f, 5.f);
 			CVar(Up, "Thirdperson up", 0.f, VISUAL | SLIDER_PRECISION, -100.f, 100.f, 5.f);
-			CVar(Smooth, "Thirdperson smooth", 0.35f, VISUAL | SLIDER_PRECISION, 0.01f, 1.f, 0.05f);
+			CVar(Smooth, "Thirdperson smooth", 0.18f, VISUAL | SLIDER_PRECISION, 0.01f, 1.f, 0.05f);
 
 			CVar(Scale, "Thirdperson scales", true, NOSAVE | DEBUGVAR);
 			CVar(Collide, "Thirdperson collides", true, NOSAVE | DEBUGVAR);
