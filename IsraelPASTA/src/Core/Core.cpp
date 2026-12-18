@@ -4,7 +4,6 @@
 #include "../BytePatches/BytePatches.h"
 #include "../Features/Configs/Configs.h"
 #include "../Features/Music/Music.h"
-#include "../Features/Visuals/KunaiSkin/KunaiSkin.h"
 #include "../Features/ImGui/Menu/Menu.h"
 #include "../Features/EnginePrediction/EnginePrediction.h"
 #include "../Features/Visuals/Materials/Materials.h"
@@ -173,7 +172,6 @@ void CCore::Unload()
 	Sleep(250);
 	F::EnginePrediction.Unload();
 	H::ConVars.Restore();
-	F::KunaiSkin.Shutdown();
 	F::Materials.UnloadMaterials();
 
 	if (m_bFailed2)
