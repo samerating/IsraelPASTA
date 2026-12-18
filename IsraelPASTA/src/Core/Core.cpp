@@ -35,14 +35,14 @@ static inline bool CheckDXLevel()
 	if (mat_dxlevel->GetInt() < 90)
 	{
 		/*
-		const char* sMessage = "You are running with graphics options that IsraelPASTA does not support. -dxlevel must be at least 90.";
+		const char* sMessage = "You are running with graphics options that SlavicPASTA does not support. -dxlevel must be at least 90.";
 		U::Core.AppendFailText(sMessage);
-		SDK::Output("IsraelPASTA", sMessage, ERROR_COLOR, OUTPUT_CONSOLE | OUTPUT_MENU | OUTPUT_DEBUG);
+		SDK::Output("SlavicPASTA", sMessage, ERROR_COLOR, OUTPUT_CONSOLE | OUTPUT_MENU | OUTPUT_DEBUG);
 		return false;
 		*/
 
-		const char* sMessage = "You are running with graphics options that IsraelPASTA does not support. It is recommended for -dxlevel to be at least 90.";
-		SDK::Output("IsraelPASTA", sMessage, WARNING_COLOR, OUTPUT_CONSOLE | OUTPUT_TOAST | OUTPUT_MENU | OUTPUT_DEBUG, ICON_MD_WARNING);
+		const char* sMessage = "You are running with graphics options that SlavicPASTA does not support. It is recommended for -dxlevel to be at least 90.";
+		SDK::Output("SlavicPASTA", sMessage, WARNING_COLOR, OUTPUT_CONSOLE | OUTPUT_TOAST | OUTPUT_MENU | OUTPUT_DEBUG, ICON_MD_WARNING);
 	}
 
 	return true;
@@ -72,7 +72,7 @@ void CCore::LogFailText()
 
 		m_ssFailStream << "\n";
 		m_ssFailStream << "Ctrl + C to copy. \n";
-		m_ssFailStream << "Logged to IsraelPASTA\\fail_log.txt. ";
+		m_ssFailStream << "Logged to SlavicPASTA\\fail_log.txt. ";
 	}
 	catch (...) {}
 
@@ -119,7 +119,7 @@ void CCore::Load()
 	F::Configs.LoadConfig(F::Configs.m_sCurrentConfig, false);
 	F::Music.Initialize();
 
-	SDK::Output("IsraelPASTA", "Loaded", INFO_COLOR, OUTPUT_CONSOLE | OUTPUT_TOAST | OUTPUT_MENU | OUTPUT_DEBUG, ICON_MD_INFO);
+	SDK::Output("SlavicPASTA", "Loaded", INFO_COLOR, OUTPUT_CONSOLE | OUTPUT_TOAST | OUTPUT_MENU | OUTPUT_DEBUG, ICON_MD_INFO);
 }
 
 void CCore::Loop()
@@ -182,5 +182,5 @@ void CCore::Unload()
 		return;
 	}
 
-	SDK::Output("IsraelPASTA", "Unloaded", INFO_COLOR, OUTPUT_CONSOLE | OUTPUT_DEBUG);
+	SDK::Output("SlavicPASTA", "Unloaded", INFO_COLOR, OUTPUT_CONSOLE | OUTPUT_DEBUG);
 }

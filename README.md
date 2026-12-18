@@ -1,6 +1,6 @@
 <div align="center">
 
-  ## <img src=".github/assets/israelpasta_banner.png" alt="IsraelPASTA" width="800">
+  ## <img src=".github/assets/slavicpasta_banner.png" alt="SlavicPASTA" width="800">
 
   [![Discord](https://img.shields.io/badge/Discord-profile-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/users/1116700887193243668)
   [![Workflow status](https://img.shields.io/github/actions/workflow/status/samerating/IsraelPASTA/msbuild.yml?branch=master&style=for-the-badge)](/../../actions)
@@ -22,7 +22,7 @@
 
   ##
 
-  Read about IsraelPASTA's documentation and features [here](../../wiki).
+  Read about SlavicPASTA's documentation and features [here](../../wiki).
 
   ## Contributors
 

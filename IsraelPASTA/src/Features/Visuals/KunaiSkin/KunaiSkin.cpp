@@ -5,22 +5,44 @@
 
 namespace
 {
-	constexpr const char* s_szTexture = "israelpasta_kunai";
-	constexpr const char* s_szMaterial = "israelpasta_kunai_mat";
+	constexpr const char* s_szTexture = "slavicpasta_kunai";
+	constexpr const char* s_szMaterial = "slavicpasta_kunai_mat";
 
 	struct Point_t
 	{
 		float x, y;
 	};
 
-	bool InTriangle(const Point_t& p, const Point_t& a, const Point_t& b, const Point_t& c)
+	float DistToSegmentSq(const Point_t& p, const Point_t& a, const Point_t& b)
 	{
-		const float d1 = (p.x - b.x) * (a.y - b.y) - (a.x - b.x) * (p.y - b.y);
-		const float d2 = (p.x - c.x) * (b.y - c.y) - (b.x - c.x) * (p.y - c.y);
-		const float d3 = (p.x - a.x) * (c.y - a.y) - (c.x - a.x) * (p.y - a.y);
-		const bool bNeg = d1 < 0.f || d2 < 0.f || d3 < 0.f;
-		const bool bPos = d1 > 0.f || d2 > 0.f || d3 > 0.f;
-		return !(bNeg && bPos);
+		const float fABx = b.x - a.x, fABy = b.y - a.y;
+		const float fAPx = p.x - a.x, fAPy = p.y - a.y;
+		const float flDenom = fABx * fABx + fABy * fABy;
+		float flT = flDenom > 0.f ? (fAPx * fABx + fAPy * fABy) / flDenom : 0.f;
+		if (flT < 0.f) flT = 0.f;
+		if (flT > 1.f) flT = 1.f;
+		const float fDx = fAPx - fABx * flT, fDy = fAPy - fABy * flT;
+		return fDx * fDx + fDy * fDy;
+	}
+
+	bool OnKolovrat(const Point_t& p, const Point_t& tCenter, float flRadius)
+	{
+		const float flThick = flRadius * 0.055f;
+		const float flThickSq = flThick * flThick;
+
+		for (int i = 0; i < 8; i++)
+		{
+			const float flAngle = i * (3.14159265f / 4.f);
+			const float fCos = cosf(flAngle), fSin = sinf(flAngle);
+			const Point_t tInner = { tCenter.x + fCos * flRadius * 0.22f, tCenter.y + fSin * flRadius * 0.22f };
+			const Point_t tOuter = { tCenter.x + fCos * flRadius, tCenter.y + fSin * flRadius };
+			const Point_t tBend = { tOuter.x - fSin * flRadius * 0.42f, tOuter.y + fCos * flRadius * 0.42f };
+
+			if (DistToSegmentSq(p, tInner, tOuter) < flThickSq ||
+				DistToSegmentSq(p, tOuter, tBend) < flThickSq)
+				return true;
+		}
+		return false;
 	}
 
 	class CKunaiTextureRegenerator : public ITextureRegenerator
@@ -38,14 +60,6 @@ namespace
 
 			const Point_t tCenter = { iWidth * 0.5f, iHeight * 0.5f };
 			const float flRadius = iWidth * 0.22f;
-			const auto Vertex = [&](float flDeg)
-			{
-				const float flRad = flDeg * 3.14159265f / 180.f;
-				return Point_t{ tCenter.x + cosf(flRad) * flRadius, tCenter.y + sinf(flRad) * flRadius };
-			};
-
-			const Point_t a = Vertex(-90.f), b = Vertex(30.f), c = Vertex(150.f);
-			const Point_t d = Vertex(90.f), e = Vertex(-30.f), f = Vertex(210.f);
 
 			for (int y = 0; y < iHeight; y++)
 			{
@@ -54,11 +68,11 @@ namespace
 					unsigned char* pPixel = pBits + (y * iWidth + x) * 4;
 					const Point_t tPoint = { x + 0.5f, y + 0.5f };
 					const bool bHandle = static_cast<float>(y) / iHeight > 0.66f;
-					const bool bStar = InTriangle(tPoint, a, b, c) || InTriangle(tPoint, d, e, f);
+					const bool bKolovrat = OnKolovrat(tPoint, tCenter, flRadius);
 
-					if (bHandle || bStar)
+					if (bHandle || bKolovrat)
 					{
-						pPixel[0] = 36; pPixel[1] = 84; pPixel[2] = 185; pPixel[3] = 255;
+						pPixel[0] = 190; pPixel[1] = 40; pPixel[2] = 40; pPixel[3] = 255;
 					}
 					else
 					{

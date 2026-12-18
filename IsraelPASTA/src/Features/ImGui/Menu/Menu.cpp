@@ -16,25 +16,27 @@
 #include "../../World/World.h"
 #include "../../Simulation/ProjectileSimulation/ProjectileSimulation.h"
 
-static void DrawRotatingStar(ImDrawList* pDrawList, const ImVec2& vCenter, float flRadius, float flRot)
+static void DrawRotatingKolovrat(ImDrawList* pDrawList, const ImVec2& vCenter, float flRadius, float flRot)
 {
-	const auto Point = [&](float flDeg)
+	const ImU32 tWhite = ImColor(245, 245, 245, 255);
+	const ImU32 tRed = ImColor(190, 40, 40, 255);
+	const float flThickness = H::Draw.Scale(2.5f);
+
+	const auto Point = [&](float flAngle, float flDist)
 	{
-		const float flRad = flRot + flDeg * (3.14159265f / 180.f);
-		return ImVec2(vCenter.x + cosf(flRad) * flRadius, vCenter.y + sinf(flRad) * flRadius);
+		return ImVec2(vCenter.x + cosf(flAngle) * flDist, vCenter.y + sinf(flAngle) * flDist);
 	};
 
-	const ImVec2 a = Point(-90.f), b = Point(30.f), c = Point(150.f);
-	const ImVec2 d = Point(90.f), e = Point(-30.f), f = Point(210.f);
+	for (int i = 0; i < 8; i++)
+	{
+		const float flAngle = flRot + i * (3.14159265f / 4.f);
+		const ImVec2 pInner = Point(flAngle, flRadius * 0.22f);
+		const ImVec2 pOuter = Point(flAngle, flRadius);
+		const ImVec2 pBend = Point(flAngle + 3.14159265f / 2.f, flRadius * 0.42f) + pOuter - vCenter;
 
-	const ImU32 tBlue = ImColor(36, 84, 185, 255);
-	const ImU32 tWhite = ImColor(245, 245, 245, 255);
-	const float flThickness = H::Draw.Scale(2);
-
-	pDrawList->AddTriangleFilled(a, b, c, tBlue);
-	pDrawList->AddTriangleFilled(d, e, f, tBlue);
-	pDrawList->AddTriangle(a, b, c, tWhite, flThickness);
-	pDrawList->AddTriangle(d, e, f, tWhite, flThickness);
+		pDrawList->AddLine(pInner, pOuter, i % 2 ? tRed : tWhite, flThickness);
+		pDrawList->AddLine(pOuter, pBend, i % 2 ? tRed : tWhite, flThickness);
+	}
 }
 
 void CMenu::DrawMenu()
@@ -87,12 +89,6 @@ void CMenu::DrawMenu()
 			pDrawList->AddRectFilled(vDrawPos + ImVec2(0, flOffset - flInset), vDrawPos + ImVec2(flSize - flInset, flOffset), F::Render.Background2);
 			pDrawList->AddRectFilled(vDrawPos + ImVec2(0, flOffset), vDrawPos + ImVec2(flSize - flInset, vWindowSize.y), F::Render.Background0, H::Draw.Scale(3), ImDrawFlags_RoundCornersBottomLeft);
 
-			// flag-striped title band, so the header doesn't read like every other menu
-			const float flBand = H::Draw.Scale(3);
-			const ImColor tBlue(36, 84, 185, 255);
-			pDrawList->AddRectFilled(vDrawPos, vDrawPos + ImVec2(flSize - flInset, flBand), tBlue, 0.f, ImDrawFlags_RoundCornersTopLeft);
-			pDrawList->AddRectFilled(vDrawPos + ImVec2(0, flBand), vDrawPos + ImVec2(flSize - flInset, flBand * 2), ImColor(245, 245, 245, 255));
-
 			const std::string& sTitle = Vars::Menu::CheatTitle.Value;
 			const size_t uSplit = sTitle.rfind(' ');
 			const std::string sTop = uSplit == std::string::npos ? sTitle : sTitle.substr(0, uSplit);
@@ -107,7 +103,7 @@ void CMenu::DrawMenu()
 			{
 				SetCursorPos({ H::Draw.Scale(12), H::Draw.Scale(20) });
 				PushFont(F::Render.FontMono);
-				PushStyleColor(ImGuiCol_Text, tBlue.Value);
+				PushStyleColor(ImGuiCol_Text, F::Render.Accent.Value);
 				TextUnformatted(TruncateText(sBottom, flSize - H::Draw.Scale(28), F::Render.FontMono).c_str());
 				PopStyleColor();
 				PopFont();
@@ -120,7 +116,7 @@ void CMenu::DrawMenu()
 		RenderTwoToneBackground(flSize, {}, F::Render.Background1, F::Render.Background2, 0.f, false);
 		pDrawList->PopClipRect();
 
-		DrawRotatingStar(pDrawList, vDrawPos + ImVec2(flSize * 0.5f, vWindowSize.y - H::Draw.Scale(36)), H::Draw.Scale(32), GetTime() * 0.6f);
+		DrawRotatingKolovrat(pDrawList, vDrawPos + ImVec2(flSize * 0.5f, vWindowSize.y - H::Draw.Scale(36)), H::Draw.Scale(32), GetTime() * 0.6f);
 
 		static int iTab = 0, iAimbotTab = 0, iVisualsTab = 0, iLogsTab = 0, iSettingsTab = 0;
 		PushFont(F::Render.FontBold);
@@ -2213,7 +2209,7 @@ void CMenu::MenuLogs(int iTab)
 						fStream.close();
 
 						SDK::SetClipboard(sString);
-						SDK::Output("IsraelPASTA", "Copied playerlist to clipboard", INFO_COLOR, OUTPUT_CONSOLE | OUTPUT_TOAST | OUTPUT_MENU | OUTPUT_DEBUG, ICON_MD_INFO);
+						SDK::Output("SlavicPASTA", "Copied playerlist to clipboard", INFO_COLOR, OUTPUT_CONSOLE | OUTPUT_TOAST | OUTPUT_MENU | OUTPUT_DEBUG, ICON_MD_INFO);
 					}
 				}
 
@@ -2314,7 +2310,7 @@ void CMenu::MenuLogs(int iTab)
 						}
 						catch (...)
 						{
-							SDK::Output("IsraelPASTA", "Failed to import playerlist", ERROR_COLOR, OUTPUT_CONSOLE | OUTPUT_TOAST | OUTPUT_MENU | OUTPUT_DEBUG, ICON_MD_CANCEL);
+							SDK::Output("SlavicPASTA", "Failed to import playerlist", ERROR_COLOR, OUTPUT_CONSOLE | OUTPUT_TOAST | OUTPUT_MENU | OUTPUT_DEBUG, ICON_MD_CANCEL);
 						}
 					}
 
@@ -2375,7 +2371,7 @@ void CMenu::MenuLogs(int iTab)
 							}
 
 							F::PlayerUtils.m_bSave = true;
-							SDK::Output("IsraelPASTA", "Imported playerlist", INFO_COLOR, OUTPUT_CONSOLE | OUTPUT_TOAST | OUTPUT_MENU | OUTPUT_DEBUG, ICON_MD_INFO);
+							SDK::Output("SlavicPASTA", "Imported playerlist", INFO_COLOR, OUTPUT_CONSOLE | OUTPUT_TOAST | OUTPUT_MENU | OUTPUT_DEBUG, ICON_MD_INFO);
 
 							CloseCurrentPopup();
 						}
@@ -2406,11 +2402,11 @@ void CMenu::MenuLogs(int iTab)
 							F::Configs.m_sCorePath + std::format("Backup{}.json", iBackupCount + 1),
 							std::filesystem::copy_options::overwrite_existing
 						);
-						SDK::Output("IsraelPASTA", "Saved backup playerlist", INFO_COLOR, OUTPUT_CONSOLE | OUTPUT_TOAST | OUTPUT_MENU | OUTPUT_DEBUG, ICON_MD_INFO);
+						SDK::Output("SlavicPASTA", "Saved backup playerlist", INFO_COLOR, OUTPUT_CONSOLE | OUTPUT_TOAST | OUTPUT_MENU | OUTPUT_DEBUG, ICON_MD_INFO);
 					}
 					catch (...)
 					{
-						SDK::Output("IsraelPASTA", "Failed to backup playerlist", ERROR_COLOR, OUTPUT_CONSOLE | OUTPUT_TOAST | OUTPUT_MENU | OUTPUT_DEBUG, ICON_MD_CANCEL);
+						SDK::Output("SlavicPASTA", "Failed to backup playerlist", ERROR_COLOR, OUTPUT_CONSOLE | OUTPUT_TOAST | OUTPUT_MENU | OUTPUT_DEBUG, ICON_MD_CANCEL);
 					}
 				}
 			}
