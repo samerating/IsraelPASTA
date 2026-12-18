@@ -94,6 +94,9 @@ static void DrawCornerInfo()
 	const ImVec2 vPos(16.f, 16.f);
 	const ImU32 tText = ImColor(245, 245, 245, 255);
 
+	pDraw->AddRectFilled(vPos - ImVec2(8.f, 8.f), vPos + ImVec2(400.f, 58.f), ImColor(8, 8, 8, 220), 6.f);
+	pDraw->AddRect(vPos - ImVec2(8.f, 8.f), vPos + ImVec2(400.f, 58.f), ImColor(190, 40, 40, 200), 6.f, 1.f);
+
 	DrawCornerKolovrat(pDraw, vPos + ImVec2(18.f, 18.f), 14.f, ImGui::GetTime() * 0.8f);
 
 	pDraw->AddText(vPos + ImVec2(42.f, 0.f), tText, std::format("SlavicDL | {}", szTitles[iIndex]).c_str());
