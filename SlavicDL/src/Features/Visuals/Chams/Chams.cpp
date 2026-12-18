@@ -298,6 +298,27 @@ void CChams::RenderHandler(const DrawModelState_t& pState, const ModelRenderInfo
 
 bool CChams::RenderViewmodel(void* rcx, int flags, int* iReturn)
 {
+	static const char* szTextures[] = { nullptr, "Transparent", "Wireframe", "Neon", "NeonWireframe" };
+	const int iTexture = Vars::Visuals::Comfort::WeaponTexture.Value;
+	if (iTexture > 0 && iTexture < 5)
+	{
+		auto pTexture = F::Materials.GetMaterial(FNV1A::Hash32(szTextures[iTexture]));
+		if (pTexture && pTexture->m_pMaterial)
+		{
+			F::Materials.SetColor(pTexture, Vars::Visuals::Comfort::WeaponTextureColor.Value);
+			Begin();
+			I::ModelRender->ForcedMaterialOverride(pTexture->m_pMaterial);
+
+			static auto CBaseAnimating_InternalDrawModel = U::Hooks.m_mHooks["CBaseAnimating_InternalDrawModel"];
+			const int iResult = CBaseAnimating_InternalDrawModel->Call<int>(rcx, flags);
+			if (iReturn)
+				*iReturn = iResult;
+
+			End();
+			return true;
+		}
+	}
+
 	if (Vars::Visuals::Comfort::WeaponOutline.Value)
 	{
 		auto pOutline = F::Materials.GetMaterial(FNV1A::Hash32Const("Wireframe"));

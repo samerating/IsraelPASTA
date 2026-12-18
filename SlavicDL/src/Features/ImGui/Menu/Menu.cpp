@@ -1175,6 +1175,8 @@ void CMenu::MenuVisuals(int iTab)
 					PopTransparent();
 					FToggle("Weapon outline", &Vars::Visuals::Comfort::WeaponOutline.Value);
 					FColorPicker(Vars::Visuals::Comfort::OutlineColor);
+					FDropdown(Vars::Visuals::Comfort::WeaponTexture);
+					FColorPicker(Vars::Visuals::Comfort::WeaponTextureColor);
 					FDropdown(Vars::Visuals::Comfort::GraphicsPreset);
 				} EndSection();
 				if (Vars::Debug::Options.Value)

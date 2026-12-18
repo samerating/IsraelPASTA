@@ -125,6 +125,34 @@ void CMaterials::LoadMaterials()
 			"\n}",
 		true);
 	StoreStruct(
+		"Transparent",
+			"\"UnlitGeneric\""
+			"\n{"
+			"\n\t$basetexture \"white\""
+			"\n\t$alpha \"0.35\""
+			"\n\t$translucent \"1\""
+			"\n}",
+		true);
+	StoreStruct(
+		"Neon",
+			"\"UnlitGeneric\""
+			"\n{"
+			"\n\t$basetexture \"white\""
+			"\n\t$additive \"1\""
+			"\n\t$color2 \"[1 1 1]\""
+			"\n}",
+		true);
+	StoreStruct(
+		"NeonWireframe",
+			"\"UnlitGeneric\""
+			"\n{"
+			"\n\t$basetexture \"white\""
+			"\n\t$wireframe \"1\""
+			"\n\t$additive \"1\""
+			"\n\t$color2 \"[1 1 1]\""
+			"\n}",
+		true);
+	StoreStruct(
 		"Fresnel",
 			"\"VertexLitGeneric\""
 			"\n{"
