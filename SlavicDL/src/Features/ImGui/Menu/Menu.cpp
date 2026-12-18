@@ -16,29 +16,6 @@
 #include "../../World/World.h"
 #include "../../Simulation/ProjectileSimulation/ProjectileSimulation.h"
 
-static void DrawRotatingKolovrat(ImDrawList* pDrawList, const ImVec2& vCenter, float flRadius, float flRot)
-{
-	const ImU32 tWhite = ImColor(245, 245, 245, 255);
-	const ImU32 tRed = ImColor(190, 40, 40, 255);
-	const float flThickness = H::Draw.Scale(2.5f);
-
-	const auto Point = [&](float flAngle, float flDist)
-	{
-		return ImVec2(vCenter.x + cosf(flAngle) * flDist, vCenter.y + sinf(flAngle) * flDist);
-	};
-
-	for (int i = 0; i < 8; i++)
-	{
-		const float flAngle = flRot + i * (3.14159265f / 4.f);
-		const ImVec2 pInner = Point(flAngle, flRadius * 0.22f);
-		const ImVec2 pOuter = Point(flAngle, flRadius);
-		const ImVec2 pBend = Point(flAngle + 3.14159265f / 2.f, flRadius * 0.42f) + pOuter - vCenter;
-
-		pDrawList->AddLine(pInner, pOuter, i % 2 ? tRed : tWhite, flThickness);
-		pDrawList->AddLine(pOuter, pBend, i % 2 ? tRed : tWhite, flThickness);
-	}
-}
-
 static void DrawWhiteKolovrat(ImDrawList* pDrawList, const ImVec2& vCenter, float flRadius, float flRot)
 {
 	const ImU32 tWhite = ImColor(255, 255, 255, 255);
