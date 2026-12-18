@@ -97,11 +97,38 @@ static void DrawCornerInfo()
 	pDraw->AddRectFilled(vPos - ImVec2(8.f, 8.f), vPos + ImVec2(400.f, 58.f), ImColor(8, 8, 8, 220), 6.f);
 	pDraw->AddRect(vPos - ImVec2(8.f, 8.f), vPos + ImVec2(400.f, 58.f), ImColor(190, 40, 40, 200), 6.f, 1.f);
 
-	DrawCornerKolovrat(pDraw, vPos + ImVec2(18.f, 18.f), 14.f, ImGui::GetTime() * 0.8f);
+	DrawCornerKolovrat(pDraw, vPos + ImVec2(18.f, 18.f), 14.f, ImGui::GetTime() * 8.f);
 
 	pDraw->AddText(vPos + ImVec2(42.f, 0.f), tText, std::format("SlavicDL | {}", szTitles[iIndex]).c_str());
 	pDraw->AddText(vPos + ImVec2(42.f, 16.f), tText, std::format("Steam: {}", szUser).c_str());
 	pDraw->AddText(vPos + ImVec2(42.f, 32.f), tText, std::format("Time: {}", szTime).c_str());
+}
+
+static void DrawStartupSplash()
+{
+	static std::chrono::steady_clock::time_point tStart = std::chrono::steady_clock::now();
+	static bool bDone = false;
+	if (bDone)
+		return;
+
+	const float flElapsed = std::chrono::duration<float>(std::chrono::steady_clock::now() - tStart).count();
+	if (flElapsed > 2.5f)
+	{
+		bDone = true;
+		return;
+	}
+
+	ImDrawList* pDraw = ImGui::GetBackgroundDrawList();
+	const ImVec2 vCenter = ImGui::GetIO().DisplaySize * 0.5f;
+	const ImVec2 vMin = vCenter - ImVec2(220.f, 90.f);
+	const ImVec2 vMax = vCenter + ImVec2(220.f, 90.f);
+
+	pDraw->AddRectFilled(vMin, vMax, ImColor(12, 14, 20, 245), 8.f);
+	pDraw->AddRect(vMin, vMax, ImColor(190, 40, 40, 255), 8.f, 1.f);
+
+	DrawCornerKolovrat(pDraw, vCenter + ImVec2(-140.f, 0.f), 52.f, ImGui::GetTime() * 14.f);
+	pDraw->AddText(vCenter + ImVec2(-60.f, -30.f), ImColor(245, 245, 245, 255), "SlavicDL");
+	pDraw->AddText(vCenter + ImVec2(-60.f, 6.f), ImColor(190, 40, 40, 255), "CHEAT");
 }
 
 void CRender::Render(IDirect3DDevice9* pDevice)
@@ -128,6 +155,9 @@ void CRender::Render(IDirect3DDevice9* pDevice)
 
 	if (Vars::Visuals::UI::CornerInfo.Value && !SDK::HideCheat())
 		DrawCornerInfo();
+
+	if (!SDK::HideCheat())
+		DrawStartupSplash();
 
 	{
 		static Vec3 vLastAngles = {};
