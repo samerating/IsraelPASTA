@@ -39,6 +39,28 @@ static void DrawRotatingKolovrat(ImDrawList* pDrawList, const ImVec2& vCenter, f
 	}
 }
 
+static void DrawWhiteKolovrat(ImDrawList* pDrawList, const ImVec2& vCenter, float flRadius, float flRot)
+{
+	const ImU32 tWhite = ImColor(255, 255, 255, 255);
+	const float flThickness = H::Draw.Scale(1.5f);
+
+	const auto Point = [&](float flAngle, float flDist)
+	{
+		return ImVec2(vCenter.x + cosf(flAngle) * flDist, vCenter.y + sinf(flAngle) * flDist);
+	};
+
+	for (int i = 0; i < 8; i++)
+	{
+		const float flAngle = flRot + i * (3.14159265f / 4.f);
+		const ImVec2 pInner = Point(flAngle, flRadius * 0.22f);
+		const ImVec2 pOuter = Point(flAngle, flRadius);
+		const ImVec2 pBend = Point(flAngle + 3.14159265f / 2.f, flRadius * 0.42f) + pOuter - vCenter;
+
+		pDrawList->AddLine(pInner, pOuter, tWhite, flThickness);
+		pDrawList->AddLine(pOuter, pBend, tWhite, flThickness);
+	}
+}
+
 void CMenu::DrawMenu()
 {
 	using namespace ImGui;
@@ -59,6 +81,10 @@ void CMenu::DrawMenu()
 		float flSize = H::Draw.Scale(140);
 		float flInset = H::Draw.Scale();
 		float flOffset = 0.f;
+
+		pDrawList->AddRectFilled(vDrawPos, vDrawPos + vWindowSize, F::Render.Background0, H::Draw.Scale(6));
+		pDrawList->AddRectFilled(vDrawPos, vDrawPos + ImVec2(vWindowSize.x, H::Draw.Scale(40)), F::Render.Background1, H::Draw.Scale(6), ImDrawFlags_RoundCornersTop);
+		pDrawList->AddRectFilled(vDrawPos + ImVec2(0, H::Draw.Scale(39)), vDrawPos + ImVec2(vWindowSize.x, H::Draw.Scale(40)), F::Render.Active);
 
 		Bind_t tBind;
 		if (!F::Binds.GetBind(CurrentBind, &tBind))
@@ -89,25 +115,12 @@ void CMenu::DrawMenu()
 			pDrawList->AddRectFilled(vDrawPos + ImVec2(0, flOffset - flInset), vDrawPos + ImVec2(flSize - flInset, flOffset), F::Render.Background2);
 			pDrawList->AddRectFilled(vDrawPos + ImVec2(0, flOffset), vDrawPos + ImVec2(flSize - flInset, vWindowSize.y), F::Render.Background0, H::Draw.Scale(3), ImDrawFlags_RoundCornersBottomLeft);
 
-			const std::string& sTitle = Vars::Menu::CheatTitle.Value;
-			const size_t uSplit = sTitle.rfind(' ');
-			const std::string sTop = uSplit == std::string::npos ? sTitle : sTitle.substr(0, uSplit);
-			const std::string sBottom = uSplit == std::string::npos ? std::string() : sTitle.substr(uSplit + 1);
+			DrawWhiteKolovrat(pDrawList, vDrawPos + ImVec2(H::Draw.Scale(20), H::Draw.Scale(20)), H::Draw.Scale(12), 0.f);
 
-			SetCursorPos({ H::Draw.Scale(12), H::Draw.Scale(7) });
+			SetCursorPos({ H::Draw.Scale(40), H::Draw.Scale(12) });
 			PushStyleColor(ImGuiCol_Text, F::Render.Accent.Value);
-			FText(TruncateText(sTop, flSize - H::Draw.Scale(28), F::Render.FontBold).c_str(), {}, 0, F::Render.FontBold);
+			FText("SlavicDL", {}, 0, F::Render.FontBold);
 			PopStyleColor();
-
-			if (!sBottom.empty())
-			{
-				SetCursorPos({ H::Draw.Scale(12), H::Draw.Scale(20) });
-				PushFont(F::Render.FontMono);
-				PushStyleColor(ImGuiCol_Text, F::Render.Accent.Value);
-				TextUnformatted(TruncateText(sBottom, flSize - H::Draw.Scale(28), F::Render.FontMono).c_str());
-				PopStyleColor();
-				PopFont();
-			}
 		}
 		else
 			pDrawList->AddRectFilled(vDrawPos, vDrawPos + ImVec2(flSize - flInset, vWindowSize.y), F::Render.Background0, H::Draw.Scale(3), ImDrawFlags_RoundCornersLeft);
