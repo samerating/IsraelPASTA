@@ -11,7 +11,7 @@
 
 namespace
 {
-	constexpr const char* s_szAlias = "slavicpasta_music";
+	constexpr const char* s_szAlias = "slavicdl_music";
 
 	extern "C" IMAGE_DOS_HEADER __ImageBase;
 
@@ -35,7 +35,7 @@ namespace
 			}
 		}
 
-		std::filesystem::path tWorking = std::filesystem::current_path() / "SlavicPASTA" / "music";
+		std::filesystem::path tWorking = std::filesystem::current_path() / "SlavicDL" / "music";
 		if (std::filesystem::exists(tWorking))
 			return tWorking;
 
@@ -44,8 +44,8 @@ namespace
 			return tLocal;
 
 		static const std::filesystem::path s_apFallbacks[] = {
-			"C:/Program Files (x86)/Steam/steamapps/common/Team Fortress 2/SlavicPASTA/music",
-			"C:/Program Files/Steam/steamapps/common/Team Fortress 2/SlavicPASTA/music"
+			"C:/Program Files (x86)/Steam/steamapps/common/Team Fortress 2/SlavicDL/music",
+			"C:/Program Files/Steam/steamapps/common/Team Fortress 2/SlavicDL/music"
 		};
 		for (const auto& tPath : s_apFallbacks)
 		{

@@ -5,8 +5,8 @@
 
 namespace
 {
-	constexpr const char* s_szTexture = "slavicpasta_kunai";
-	constexpr const char* s_szMaterial = "slavicpasta_kunai_mat";
+	constexpr const char* s_szTexture = "slavicdl_kunai";
+	constexpr const char* s_szMaterial = "slavicdl_kunai_mat";
 
 	struct Point_t
 	{

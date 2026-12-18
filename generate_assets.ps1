@@ -26,8 +26,8 @@ $g.Clear([System.Drawing.Color]::FromArgb(18,22,31))
 Draw-Kolovrat $g 430 300 170 14
 $font = New-Object System.Drawing.Font('Segoe UI', 96, [System.Drawing.FontStyle]::Bold)
 $brush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(245,245,245))
-$g.DrawString('SlavicPASTA', $font, $brush, 720, 240)
-$bmp.Save((Join-Path $dir 'slavicpasta_banner.png'), [System.Drawing.Imaging.ImageFormat]::Png)
+$g.DrawString('SlavicDL', $font, $brush, 720, 240)
+$bmp.Save((Join-Path $dir 'slavicdl_banner.png'), [System.Drawing.Imaging.ImageFormat]::Png)
 $g.Dispose(); $bmp.Dispose()
 
 $bmp = New-Object System.Drawing.Bitmap(512, 512)
@@ -35,16 +35,16 @@ $g = [System.Drawing.Graphics]::FromImage($bmp)
 $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::HighQuality
 $g.Clear([System.Drawing.Color]::FromArgb(18,22,31))
 Draw-Kolovrat $g 256 256 170 12
-$bmp.Save((Join-Path $dir 'slavicpasta_logo.png'), [System.Drawing.Imaging.ImageFormat]::Png)
+$bmp.Save((Join-Path $dir 'slavicdl_logo.png'), [System.Drawing.Imaging.ImageFormat]::Png)
 $g.Dispose(); $bmp.Dispose()
 
 $bmp = New-Object System.Drawing.Bitmap(800, 200)
 $g = [System.Drawing.Graphics]::FromImage($bmp)
 $g.Clear([System.Drawing.Color]::FromArgb(18,22,31))
 $font = New-Object System.Drawing.Font('Segoe UI', 60, [System.Drawing.FontStyle]::Bold)
-$g.DrawString('SlavicPASTA', $font, $brush, 20, 50)
-$bmp.Save((Join-Path $dir 'slavicpasta_text.png'), [System.Drawing.Imaging.ImageFormat]::Png)
+$g.DrawString('SlavicDL', $font, $brush, 20, 50)
+$bmp.Save((Join-Path $dir 'slavicdl_text.png'), [System.Drawing.Imaging.ImageFormat]::Png)
 $g.Dispose(); $bmp.Dispose()
 
-Get-ChildItem -LiteralPath $dir -Filter 'israelpasta_*' -File | Remove-Item -Force
+Get-ChildItem -LiteralPath $dir -Filter 'slavicpasta_*' -File | Remove-Item -Force
 'assets regenerated'
