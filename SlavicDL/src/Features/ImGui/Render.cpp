@@ -200,7 +200,7 @@ void CRender::LoadFonts()
 
 	ImFontConfig tFontConfig;
 	tFontConfig.OversampleH = 2;
-#ifndef ISRAELPASTA_CUSTOM_FONTS
+#ifndef SLAVICDL_CUSTOM_FONTS
 	FontSmall = io.Fonts->AddFontFromFileTTF(R"(C:\Windows\Fonts\verdana.ttf)", H::Draw.Scale(11), &tFontConfig);
 	FontRegular = io.Fonts->AddFontFromFileTTF(R"(C:\Windows\Fonts\verdana.ttf)", H::Draw.Scale(13), &tFontConfig);
 	FontBold = io.Fonts->AddFontFromFileTTF(R"(C:\Windows\Fonts\verdanab.ttf)", H::Draw.Scale(13), &tFontConfig);
