@@ -545,6 +545,7 @@ NAMESPACE_BEGIN(Vars)
 			CVar(ScoreboardColors, "Scoreboard colors", false, VISUAL);
 			CVar(CleanScreenshots, "Clean screenshots", true);
 			CVar(HideOnRecording, "Hide on recording", false);
+			CVar(CornerInfo, "Corner info", true);
 		NAMESPACE_END(UI)
 
 		NAMESPACE_BEGIN(Thirdperson)
