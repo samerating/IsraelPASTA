@@ -1,5 +1,7 @@
 #include "Chams.h"
 
+#include <cmath>
+
 #include "../Groups/Groups.h"
 #include "../Materials/Materials.h"
 #include "../FakeAngle/FakeAngle.h"
@@ -298,6 +300,39 @@ void CChams::RenderHandler(const DrawModelState_t& pState, const ModelRenderInfo
 
 bool CChams::RenderViewmodel(void* rcx, int flags, int* iReturn)
 {
+	static const char* szSkins[] = { nullptr, "Festivizer", "Australium", "Unusual" };
+	const int iSkin = Vars::Visuals::Comfort::SkinChanger.Value;
+	if (iSkin > 0 && iSkin < 4)
+	{
+		auto pSkin = F::Materials.GetMaterial(FNV1A::Hash32(szSkins[iSkin]));
+		if (pSkin && pSkin->m_pMaterial)
+		{
+			const float flTime = I::GlobalVars->curtime;
+			Color_t tColor = { 255, 255, 255, 255 };
+			if (iSkin == 1)
+				tColor = static_cast<int>(flTime * 2.f) % 2 ? Color_t(255, 50, 50, 255) : Color_t(60, 255, 100, 255);
+			else if (iSkin == 2)
+				tColor = Color_t(255, 205, 70, 255);
+			else
+				tColor = Color_t(
+					static_cast<int>(140.f + 110.f * sinf(flTime * 1.5f)),
+					static_cast<int>(90.f + 60.f * sinf(flTime * 1.7f)),
+					255, 255);
+
+			F::Materials.SetColor(pSkin, tColor);
+			Begin();
+			I::ModelRender->ForcedMaterialOverride(pSkin->m_pMaterial);
+
+			static auto CBaseAnimating_InternalDrawModel = U::Hooks.m_mHooks["CBaseAnimating_InternalDrawModel"];
+			const int iResult = CBaseAnimating_InternalDrawModel->Call<int>(rcx, flags);
+			if (iReturn)
+				*iReturn = iResult;
+
+			End();
+			return true;
+		}
+	}
+
 	static const char* szTextures[] = {
 		nullptr, "Transparent", "Wireframe", "Neon", "NeonWireframe",
 		"Kolovrat", "KolovratGrid", "KolovratNeon", "KolovratAll"

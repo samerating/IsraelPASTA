@@ -725,6 +725,9 @@ NAMESPACE_BEGIN(Vars)
 				Off, Transparent, Wireframe, Neon, NeonWireframe,
 				Kolovrat, KolovratGrid, KolovratNeon, KolovratAll);
 			CVar(WeaponTextureColor, "Weapon texture color", Color_t(50, 150, 255, 255), VISUAL);
+			CVarEnum(SkinChanger, "Skin changer", 0, VISUAL, nullptr,
+				VA_LIST("Off", "Festivizer", "Australium", "Unusual gun"),
+				Off, Festivizer, Australium, Unusual);
 			CVarEnum(GraphicsPreset, "Graphics preset", 0, NONE, nullptr,
 				VA_LIST("Off", "Potato", "Comfort", "High"),
 				Off, Potato, Comfort, High);
