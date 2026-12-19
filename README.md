@@ -24,6 +24,20 @@
 
   Read about SlavicDL's documentation and features [here](../../wiki).
 
+  ## Описание
+
+  SlavicDL — приватный чит для Team Fortress 2 (x64, Windows). Что внутри:
+
+  - **Aimbot**: hitscan/projectile/melee, silent aim, no-spread, autoshoot;
+  - **Anti-aim**: обычный и Subtle, с кастомными углами;
+  - **Visuals**: ESP, чамсы, glow, стиль меню в духе nixware, коловрат вместо звезды;
+  - **Weapon texture / Skin changer**: текстуры и реальные атрибуты предметов TF2 — paintkit, festivizer, australium, unusual;
+  - **Comfort**: размытие при повороте, пресеты графики, плавный thirdperson, музыка в меню;
+  - **Streamer mode**: скрывает оверлей и меню во время записи, сохраняя работу аимбота;
+  - **Configs**: auto class config, загрузка конфигов по классу.
+
+  Сборки: обычная, AVX2, Freetype и Freetype+AVX2. DLL называется `SlavicDLx64Release.dll`.
+
   ## Contributors
 
   - samerating
