@@ -19,12 +19,16 @@
 static void DrawWhiteKolovrat(ImDrawList* pDrawList, const ImVec2& vCenter, float flRadius, float flRot)
 {
 	const ImU32 tWhite = ImColor(255, 255, 255, 255);
+	const ImU32 tRed = ImColor(190, 40, 40, 255);
 	const float flThickness = H::Draw.Scale(1.5f);
 
 	const auto Point = [&](float flAngle, float flDist)
 	{
 		return ImVec2(vCenter.x + cosf(flAngle) * flDist, vCenter.y + sinf(flAngle) * flDist);
 	};
+
+	pDrawList->AddCircle(vCenter, flRadius * 1.22f, tRed, 40, flThickness);
+	pDrawList->AddCircle(vCenter, flRadius * 1.05f, tWhite, 40, flThickness * 0.6f);
 
 	for (int i = 0; i < 8; i++)
 	{
@@ -35,6 +39,8 @@ static void DrawWhiteKolovrat(ImDrawList* pDrawList, const ImVec2& vCenter, floa
 
 		pDrawList->AddLine(pInner, pOuter, tWhite, flThickness);
 		pDrawList->AddLine(pOuter, pBend, tWhite, flThickness);
+		pDrawList->AddCircleFilled(pOuter, flThickness * 0.8f, tWhite, 8);
+		pDrawList->AddCircleFilled(pBend, flThickness * 0.8f, tWhite, 8);
 	}
 }
 
@@ -63,10 +69,16 @@ void CMenu::DrawMenu()
 		pDrawList->AddRectFilled(vDrawPos + ImVec2(0, flHeader - 1.f), vDrawPos + ImVec2(vWindowSize.x, flHeader), F::Render.Active);
 		pDrawList->AddRectFilled(vDrawPos + ImVec2(flRail, flHeader), vDrawPos + ImVec2(flRail + 1.f, vWindowSize.y), ImColor(45, 52, 68, 255));
 
+		const ImVec2 vPageMin = vDrawPos + ImVec2(flRail + H::Draw.Scale(6), flHeader + H::Draw.Scale(6));
+		const ImVec2 vPageMax = vDrawPos + vWindowSize - ImVec2(H::Draw.Scale(6), H::Draw.Scale(6));
+		pDrawList->AddRectFilled(vPageMin, vPageMax, ImColor(18, 22, 30, 255), H::Draw.Scale(6));
+		pDrawList->AddRect(vPageMin, vPageMax, ImColor(55, 62, 78, 255), H::Draw.Scale(6), 0.f, 1.f);
+		pDrawList->AddCircleFilled(vDrawPos + ImVec2(vWindowSize.x - H::Draw.Scale(20), flHeader * 0.5f), H::Draw.Scale(4), F::Render.Accent, 16);
+
 		DrawWhiteKolovrat(pDrawList, vDrawPos + ImVec2(H::Draw.Scale(22), flHeader * 0.5f), H::Draw.Scale(12), 0.f);
 		SetCursorPos({ H::Draw.Scale(42), H::Draw.Scale(14) });
 		PushStyleColor(ImGuiCol_Text, ImColor(245, 245, 245, 255).Value);
-		FText("SlavicDL", {}, 0, F::Render.FontBold);
+		FText("SLAVICDL", {}, 0, F::Render.FontMono);
 		PopStyleColor();
 
 		Bind_t tBind;
@@ -83,7 +95,7 @@ void CMenu::DrawMenu()
 		}
 
 		static int iTab = 0, iAimbotTab = 0, iVisualsTab = 0, iLogsTab = 0, iSettingsTab = 0;
-		PushFont(F::Render.FontBold);
+		PushFont(F::Render.FontMono);
 		FTabs(
 			{
 				{ "AIMBOT", "GENERAL", "DRAW" },

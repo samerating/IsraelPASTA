@@ -54,11 +54,15 @@ static void DrawCornerKolovrat(ImDrawList* pDrawList, const ImVec2& vCenter, flo
 {
 	const ImU32 tWhite = ImColor(245, 245, 245, 255);
 	const ImU32 tBlack = ImColor(10, 10, 10, 255);
+	const ImU32 tRed = ImColor(190, 40, 40, 255);
 
 	const auto Point = [&](float flAngle, float flDist)
 	{
 		return ImVec2(vCenter.x + cosf(flAngle) * flDist, vCenter.y + sinf(flAngle) * flDist);
 	};
+
+	pDrawList->AddCircle(vCenter, flRadius * 1.25f, tRed, 40, 1.5f);
+	pDrawList->AddCircle(vCenter, flRadius * 1.08f, tWhite, 40, 1.f);
 
 	for (int i = 0; i < 8; i++)
 	{
@@ -71,6 +75,8 @@ static void DrawCornerKolovrat(ImDrawList* pDrawList, const ImVec2& vCenter, flo
 		pDrawList->AddLine(pOuter, pBend, tWhite, 4.f);
 		pDrawList->AddLine(pInner, pOuter, tBlack, 2.f);
 		pDrawList->AddLine(pOuter, pBend, tBlack, 2.f);
+		pDrawList->AddCircleFilled(pOuter, 2.f, tWhite, 8);
+		pDrawList->AddCircleFilled(pBend, 2.f, tWhite, 8);
 	}
 }
 
