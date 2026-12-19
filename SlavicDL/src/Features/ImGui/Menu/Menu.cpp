@@ -12,7 +12,6 @@
 #include "../../Resolver/Resolver.h"
 #include "../../Visuals/Visuals.h"
 #include "../../Misc/Misc.h"
-#include "../../SkinChanger/SkinChanger.h"
 #include "../../Output/Output.h"
 #include "../../World/World.h"
 #include "../../Simulation/ProjectileSimulation/ProjectileSimulation.h"
@@ -1176,26 +1175,9 @@ void CMenu::MenuVisuals(int iTab)
 					PopTransparent();
 					FToggle("Weapon outline", &Vars::Visuals::Comfort::WeaponOutline.Value);
 					FColorPicker(Vars::Visuals::Comfort::OutlineColor);
-					FToggle(Vars::Visuals::Comfort::SkinEnabled, FToggleEnum::Left);
-					FInputText("Texture path", Vars::Visuals::Comfort::SkinTexture.Value, 280.f);
 					FDropdown(Vars::Visuals::Comfort::WeaponTexture);
 					FColorPicker(Vars::Visuals::Comfort::WeaponTextureColor);
 					FDropdown(Vars::Visuals::Comfort::GraphicsPreset);
-				} EndSection();
-				if (Section("Skin changer", 8))
-				{
-					const int iIndex = F::SkinChanger.GetCurrentIndex();
-					FText(("Weapon: " + std::to_string(iIndex)).c_str());
-					if (FButton("Festivizer", FButtonEnum::Left, { 0, 30 }))
-						F::SkinChanger.SetPreset(1);
-					if (FButton("Australium", FButtonEnum::Right, { 0, 30 }))
-						F::SkinChanger.SetPreset(2);
-					if (FButton("Unusual", FButtonEnum::Left, { 0, 30 }))
-						F::SkinChanger.SetPreset(3);
-					if (FButton("Paintkit", FButtonEnum::Right, { 0, 30 }))
-						F::SkinChanger.SetPreset(4);
-					if (FButton("Reset", FButtonEnum::Left, { 0, 30 }))
-						F::SkinChanger.ResetCurrent();
 				} EndSection();
 				if (Vars::Debug::Options.Value)
 				{

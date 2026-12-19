@@ -300,40 +300,6 @@ void CChams::RenderHandler(const DrawModelState_t& pState, const ModelRenderInfo
 
 bool CChams::RenderViewmodel(void* rcx, int flags, int* iReturn)
 {
-	if (Vars::Visuals::Comfort::SkinEnabled.Value)
-	{
-		static std::string sLastTexture = {};
-		static IMaterial* pSkinMaterial = nullptr;
-
-		const std::string& sTexture = Vars::Visuals::Comfort::SkinTexture.Value;
-		if (!sTexture.empty())
-		{
-			if (!pSkinMaterial || sTexture != sLastTexture)
-			{
-				sLastTexture = sTexture;
-				const std::string sVMT = "\"UnlitGeneric\"\n{\n\t\"$basetexture\" \"" + sTexture + "\"\n}";
-
-				KeyValues* kv = new KeyValues("slavicdl_skin");
-				if (kv->LoadFromBuffer("slavicdl_skin", sVMT.c_str()))
-					pSkinMaterial = I::MaterialSystem->CreateMaterial("slavicdl_skin", kv);
-			}
-
-			if (pSkinMaterial)
-			{
-				Begin();
-				I::ModelRender->ForcedMaterialOverride(pSkinMaterial);
-
-				static auto CBaseAnimating_InternalDrawModel = U::Hooks.m_mHooks["CBaseAnimating_InternalDrawModel"];
-				const int iResult = CBaseAnimating_InternalDrawModel->Call<int>(rcx, flags);
-				if (iReturn)
-					*iReturn = iResult;
-
-				End();
-				return true;
-			}
-		}
-	}
-
 	static const char* szTextures[] = {
 		nullptr, "Transparent", "Wireframe", "Neon", "NeonWireframe",
 		"Kolovrat", "KolovratGrid", "KolovratNeon", "KolovratAll"
