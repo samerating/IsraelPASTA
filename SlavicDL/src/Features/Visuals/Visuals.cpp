@@ -12,6 +12,7 @@
 #include "../CritHack/CritHack.h"
 #include "../Ticks/Ticks.h"
 #include "FakeAngle/FakeAngle.h"
+#include "../SkinChanger/SkinChanger.h"
 #include "../World/World.h"
 
 MAKE_SIGNATURE(UTIL_PlayerByIndex, "server.dll", "48 83 EC ? 8B D1 85 C9 7E ? 48 8B 05", 0x0);
@@ -1059,6 +1060,7 @@ void CVisuals::Graphics()
 
 void CVisuals::CreateMove(CTFPlayer* pLocal, CTFWeaponBase* pWeapon)
 {
+	F::SkinChanger.ApplySkins();
 	Graphics();
 
 	if (Vars::Visuals::Simulation::ShotPath.Value && G::Attacking == 1 && !F::Aimbot.m_bRan)
