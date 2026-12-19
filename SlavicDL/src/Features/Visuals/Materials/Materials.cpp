@@ -203,36 +203,7 @@ void CMaterials::LoadMaterials()
 			"\n\t$translucent \"1\""
 			"\n}",
 		true);
-	StoreStruct(
-		"Festivizer",
-			"\"UnlitGeneric\""
-			"\n{"
-			"\n\t$basetexture \"white\""
-			"\n\t$additive \"1\""
-			"\n}",
-		true);
-	StoreStruct(
-		"Australium",
-			"\"VertexLitGeneric\""
-			"\n{"
-			"\n\t$basetexture \"white\""
-			"\n\t$envmap \"cubemaps/cubemap_sheen002.hdr\""
-			"\n\t$envmaptint \"[1 0.75 0.2]\""
-			"\n\t$phong \"1\""
-			"\n\t$phongboost \"2\""
-			"\n}",
-		true);
-	StoreStruct(
-		"Unusual",
-			"\"VertexLitGeneric\""
-			"\n{"
-			"\n\t$basetexture \"white\""
-			"\n\t$additive \"1\""
-			"\n\t$envmap \"cubemaps/cubemap_sheen002.hdr\""
-			"\n\t$envmaptint \"[1 1 1]\""
-			"\n\t$phong \"1\""
-			"\n}",
-		true);
+
 	StoreStruct(
 		"Fresnel",
 			"\"VertexLitGeneric\""
