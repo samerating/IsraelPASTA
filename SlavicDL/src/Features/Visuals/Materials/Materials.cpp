@@ -1,5 +1,6 @@
 #include "Materials.h"
 
+#include "KolovratTexture.h"
 #include "../Glow/Glow.h"
 #include "../CameraWindow/CameraWindow.h"
 #include "../../Configs/Configs.h"
@@ -91,8 +92,32 @@ static inline void ModifyKeyValues(KeyValues* pKV)
 
 
 
+static void WriteKolovratTexture()
+{
+	std::error_code tError;
+	const auto tDir = std::filesystem::current_path() / "tf" / "custom" / "slavicdl" / "materials" / "hud";
+	std::filesystem::create_directories(tDir, tError);
+
+	const auto tVTF = tDir / "slavicdl_kolovrat.vtf";
+	std::ofstream fVTF(tVTF, std::ios::binary);
+	if (fVTF)
+	{
+		fVTF.write(reinterpret_cast<const char*>(g_KolovratVTF), g_KolovratVTFSize);
+		fVTF.close();
+	}
+
+	const auto tVMT = tDir / "slavicdl_kolovrat.vmt";
+	std::ofstream fVMT(tVMT);
+	if (fVMT)
+	{
+		fVMT << "\"UnlitGeneric\"\n{\n\t\"$basetexture\" \"hud/slavicdl_kolovrat\"\n\t\"$translucent\" \"1\"\n}";
+		fVMT.close();
+	}
+}
+
 void CMaterials::LoadMaterials()
 {
+	WriteKolovratTexture();
 	// default materials
 	StoreStruct( // hacky
 		"None",
@@ -150,6 +175,32 @@ void CMaterials::LoadMaterials()
 			"\n\t$wireframe \"1\""
 			"\n\t$additive \"1\""
 			"\n\t$color2 \"[1 1 1]\""
+			"\n}",
+		true);
+	StoreStruct(
+		"Kolovrat",
+			"\"UnlitGeneric\""
+			"\n{"
+			"\n\t$basetexture \"hud/slavicdl_kolovrat\""
+			"\n\t$translucent \"1\""
+			"\n}",
+		true);
+	StoreStruct(
+		"KolovratNeon",
+			"\"UnlitGeneric\""
+			"\n{"
+			"\n\t$basetexture \"hud/slavicdl_kolovrat\""
+			"\n\t$additive \"1\""
+			"\n\t$translucent \"1\""
+			"\n}",
+		true);
+	StoreStruct(
+		"KolovratGrid",
+			"\"UnlitGeneric\""
+			"\n{"
+			"\n\t$basetexture \"hud/slavicdl_kolovrat\""
+			"\n\t$wireframe \"1\""
+			"\n\t$translucent \"1\""
 			"\n}",
 		true);
 	StoreStruct(

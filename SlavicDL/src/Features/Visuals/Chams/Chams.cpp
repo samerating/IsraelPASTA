@@ -298,19 +298,36 @@ void CChams::RenderHandler(const DrawModelState_t& pState, const ModelRenderInfo
 
 bool CChams::RenderViewmodel(void* rcx, int flags, int* iReturn)
 {
-	static const char* szTextures[] = { nullptr, "Transparent", "Wireframe", "Neon", "NeonWireframe" };
+	static const char* szTextures[] = {
+		nullptr, "Transparent", "Wireframe", "Neon", "NeonWireframe",
+		"Kolovrat", "KolovratGrid", "KolovratNeon", "KolovratAll"
+	};
 	const int iTexture = Vars::Visuals::Comfort::WeaponTexture.Value;
-	if (iTexture > 0 && iTexture < 5)
+	if (iTexture > 0 && iTexture < 9)
 	{
 		auto pTexture = F::Materials.GetMaterial(FNV1A::Hash32(szTextures[iTexture]));
 		if (pTexture && pTexture->m_pMaterial)
 		{
-			F::Materials.SetColor(pTexture, Vars::Visuals::Comfort::WeaponTextureColor.Value);
-			Begin();
-			I::ModelRender->ForcedMaterialOverride(pTexture->m_pMaterial);
-
 			static auto CBaseAnimating_InternalDrawModel = U::Hooks.m_mHooks["CBaseAnimating_InternalDrawModel"];
-			const int iResult = CBaseAnimating_InternalDrawModel->Call<int>(rcx, flags);
+			const Color_t tColor = Vars::Visuals::Comfort::WeaponTextureColor.Value;
+
+			Begin();
+			F::Materials.SetColor(pTexture, tColor);
+			I::ModelRender->ForcedMaterialOverride(pTexture->m_pMaterial);
+			int iResult = CBaseAnimating_InternalDrawModel->Call<int>(rcx, flags);
+
+			if (iTexture == 6 || iTexture == 8)
+			{
+				auto pGrid = F::Materials.GetMaterial(FNV1A::Hash32Const("Wireframe"));
+				if (pGrid && pGrid->m_pMaterial)
+				{
+					F::Materials.SetColor(pGrid, tColor);
+					I::ModelRender->ForcedMaterialOverride(pGrid->m_pMaterial);
+					for (int i = 0; i < 2; i++)
+						iResult = CBaseAnimating_InternalDrawModel->Call<int>(rcx, flags);
+				}
+			}
+
 			if (iReturn)
 				*iReturn = iResult;
 

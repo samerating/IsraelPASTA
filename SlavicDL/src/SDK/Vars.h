@@ -720,8 +720,10 @@ NAMESPACE_BEGIN(Vars)
 			CVar(WeaponOutline, "Weapon outline", false, VISUAL);
 			CVar(OutlineColor, "Outline color", Color_t(50, 150, 255, 255), VISUAL);
 			CVarEnum(WeaponTexture, "Weapon texture", 0, VISUAL, nullptr,
-				VA_LIST("Off", "Transparent", "Wireframe", "Neon", "Neon + wireframe"),
-				Off, Transparent, Wireframe, Neon, NeonWireframe);
+				VA_LIST("Off", "Transparent", "Wireframe", "Neon", "Neon + grid",
+					"Kolovrat", "Kolovrat + grid", "Kolovrat + neon", "Kolovrat + grid + neon"),
+				Off, Transparent, Wireframe, Neon, NeonWireframe,
+				Kolovrat, KolovratGrid, KolovratNeon, KolovratAll);
 			CVar(WeaponTextureColor, "Weapon texture color", Color_t(50, 150, 255, 255), VISUAL);
 			CVarEnum(GraphicsPreset, "Graphics preset", 0, NONE, nullptr,
 				VA_LIST("Off", "Potato", "Comfort", "High"),
